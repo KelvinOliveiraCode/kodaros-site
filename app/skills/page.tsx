@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { CheckoutDownload } from "@/components/checkout-download";
 import { Reveal } from "@/components/reveal";
 import { SkillCard } from "@/components/skill-card";
 import { Wrap } from "@/components/wrap";
@@ -18,6 +20,9 @@ export default function SkillsPage() {
     <>
       <section className="pb-10 pt-10 text-center sm:pb-16 sm:pt-16">
         <Wrap>
+          <Suspense fallback={null}>
+            <CheckoutDownload />
+          </Suspense>
           <Reveal>
             <Eyebrow>Catálogo de skills</Eyebrow>
             <h1 className="mx-auto mb-6 font-mono text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
