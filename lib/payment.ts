@@ -96,7 +96,7 @@ export async function createCheckoutSession(input: unknown): Promise<{ url: stri
     customer_email: email,
     client_reference_id: skillId,
     metadata: email ? { skillId, email } : { skillId },
-    success_url: origin + "/skills?checkout=success&session_id={CHECKOUT_SESSION_ID}",
+    success_url: origin + "/skills?checkout=success&session_id={CHECKOUT_SESSION_ID}&skillId=" + skillId,
     cancel_url: origin + "/skills?checkout=cancelled",
     integration_identifier: integrationIdentifier(),
   });

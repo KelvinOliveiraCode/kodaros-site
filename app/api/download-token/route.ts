@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { z } from "zod";
-import { DOWNLOAD_TOKEN_TTL_MS, issueDownloadToken } from "@/lib/entitlements";
+import { DOWNLOAD_TOKEN_TTL_MS, grant, issueDownloadToken } from "@/lib/entitlements";
 import { getStripeClient, skillIdSchema } from "@/lib/payment";
 import { rateLimit } from "@/lib/security";
 
@@ -54,6 +54,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
+    grant(email, parsed.data.skillId);
     const token = issueDownloadToken(email, parsed.data.skillId);
     return NextResponse.json(
       { token, expiresAt: new Date(Date.now() + DOWNLOAD_TOKEN_TTL_MS).toISOString() },

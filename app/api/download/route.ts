@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { consumeDownloadToken, has } from "@/lib/entitlements";
+import { consumeDownloadToken } from "@/lib/entitlements";
 import { skillIdSchema } from "@/lib/payment";
 import { createSignedDownloadUrl } from "@/lib/storage";
 import { rateLimit } from "@/lib/security";
@@ -23,10 +23,6 @@ export async function GET(request: Request): Promise<NextResponse> {
   const email = consumeDownloadToken(token, skillId.data);
   if (email === null) {
     return NextResponse.json({ error: "Invalid or expired download token" }, { status: 401 });
-  }
-
-  if (!has(email, skillId.data)) {
-    return NextResponse.json({ error: "No entitlement for this skill" }, { status: 403 });
   }
 
   try {
