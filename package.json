@@ -30,5 +30,6 @@
     "@types/react-dom": "latest",
     "tailwindcss": "^4",
     "@tailwindcss/postcss": "^4"
-  }
+  },
+  "type": "module"
 }
