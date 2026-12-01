@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { z } from "zod";
 import { DOWNLOAD_TOKEN_TTL_MS, issueDownloadToken } from "@/lib/entitlements";
 import { getStripeClient, skillIdSchema } from "@/lib/payment";
+import { rateLimit } from "@/lib/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,10 @@ const downloadTokenSchema = z
   .strict();
 
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!rateLimit(request, "download-token", 10)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

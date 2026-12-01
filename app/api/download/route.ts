@@ -2,11 +2,16 @@ import { NextResponse } from "next/server";
 import { consumeDownloadToken, has } from "@/lib/entitlements";
 import { skillIdSchema } from "@/lib/payment";
 import { createSignedDownloadUrl } from "@/lib/storage";
+import { rateLimit } from "@/lib/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request): Promise<NextResponse> {
+  if (!rateLimit(request, "download", 30)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
   const url = new URL(request.url);
   const skillId = skillIdSchema.safeParse(url.searchParams.get("skillId"));
   const token = request.headers.get("x-download-token");

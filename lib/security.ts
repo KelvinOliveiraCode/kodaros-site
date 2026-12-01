@@ -19,3 +19,22 @@ export function hashToken(token: string): string {
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
+
+type RateHit = { count: number; resetAt: number };
+const rateHits = new Map<string, RateHit>();
+const RATE_WINDOW_MS = 60_000;
+
+export function rateLimit(request: Request, key: string, limit: number): boolean {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const bucket = key + ":" + ip;
+  const now = Date.now();
+  const current = rateHits.get(bucket);
+  if (current === undefined || current.resetAt <= now) {
+    if (rateHits.size >= 5_000) rateHits.clear();
+    rateHits.set(bucket, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return true;
+  }
+  if (current.count >= limit) return false;
+  current.count += 1;
+  return true;
+}

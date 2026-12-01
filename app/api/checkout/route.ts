@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { checkoutSchema, createCheckoutSession } from "@/lib/payment";
+import { rateLimit } from "@/lib/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!rateLimit(request, "checkout", 10)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
