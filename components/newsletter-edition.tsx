@@ -4,22 +4,36 @@ import { Reveal } from "@/components/reveal";
 import { Wrap } from "@/components/wrap";
 import { Eyebrow, SectionTitle } from "@/components/ui/typography";
 
-const issuePath = path.join(
-  process.cwd(),
-  "content",
-  "newsletter",
-  "issues",
-  "2026-W49",
-  "final.md",
-);
+const issuesDir = path.join(process.cwd(), "content", "newsletter", "issues");
 
-function readIssue(): string | null {
+function resolveIssue(): { week: string; source: string } | null {
   try {
-    return fs.readFileSync(issuePath, "utf8");
+    const weeks = fs
+      .readdirSync(issuesDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .filter((name) => /^\d{4}-W\d{2}$/.test(name))
+      .sort();
+
+    for (let index = weeks.length - 1; index >= 0; index -= 1) {
+      const file = path.join(issuesDir, weeks[index], "final.md");
+      try {
+        const source = fs.readFileSync(file, "utf8");
+        if (source.trim() !== "") {
+          return { week: weeks[index], source };
+        }
+      } catch {
+        continue;
+      }
+    }
+
+    return null;
   } catch {
     return null;
   }
 }
+
+const issue = resolveIssue();
 
 function MarkdownBody({ source }: { source: string }) {
   const blocks = source.trim().split(/\n{2,}/);
@@ -75,7 +89,6 @@ function MarkdownBody({ source }: { source: string }) {
 }
 
 export function NewsletterEdition() {
-  const issue = readIssue();
 
   return (
     <section className="py-12 sm:py-20">
@@ -85,16 +98,16 @@ export function NewsletterEdition() {
           <SectionTitle>{issue ? "Última edição" : "Prévia da edição #042"}</SectionTitle>
           <div className="mb-8 rounded-card border border-line bg-surface p-5 sm:p-7">
             <p className="font-mono text-[0.75rem] tracking-[-0.03em] text-muted">
-              {issue ? "2026-W49" : "Prévia da próxima edição"}
+              {issue ? issue.week : "Prévia da próxima edição"}
             </p>
             <p className="mt-2 font-mono text-[clamp(1.0625rem,2vw,1.375rem)] font-semibold leading-snug tracking-[-0.045em]">
               {issue
-                ? "O fim dos prompts mágicos e a era da operação de sistemas."
+                ? "Relatório semanal da Kodaros"
                 : "Edição #042: O fim dos prompts mágicos e a era da operação de sistemas."}
             </p>
           </div>
           {issue ? (
-            <MarkdownBody source={issue} />
+            <MarkdownBody source={issue.source} />
           ) : (
             <div className="prose-copy max-w-[72ch] text-[0.9375rem] text-muted">
               <p>
