@@ -38,3 +38,15 @@ export function rateLimit(request: Request, key: string, limit: number): boolean
   current.count += 1;
   return true;
 }
+
+export function isSameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!configured) return true;
+  try {
+    return new URL(configured).origin === origin;
+  } catch {
+    return false;
+  }
+}

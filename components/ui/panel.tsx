@@ -6,7 +6,7 @@ export function Panel({ children, className }: { children: ReactNode; className?
   return (
     <article
       className={cn(
-        "flex min-w-0 flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-150 hover:border-accent sm:p-8",
+        "flex min-w-0 flex-col rounded-card bg-surface p-5 transition-colors duration-150 hover:bg-surface-strong sm:p-8",
         className,
       )}
     >

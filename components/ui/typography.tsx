@@ -30,7 +30,7 @@ export function Callout({ children, className }: { children: ReactNode; classNam
   return (
     <aside
       className={cn(
-        "max-w-[72ch] rounded-card border border-line bg-surface p-5 text-muted sm:p-7",
+        "max-w-[72ch] rounded-card bg-surface p-5 text-muted sm:p-7",
         className,
       )}
     >

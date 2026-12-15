@@ -7,28 +7,35 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/migrate.mjs",
+    "skills:upload": "node --experimental-strip-types scripts/upload-skills.mjs",
+    "skills:validate": "node --experimental-strip-types scripts/validate-skills.mjs",
+    "skills:package": "powershell -ExecutionPolicy Bypass -File scripts/package-skills.ps1"
   },
   "dependencies": {
+    "@radix-ui/react-slot": "latest",
+    "@vercel/blob": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "lucide-react": "latest",
     "next": "latest",
+    "pg": "^8.23.1",
     "react": "latest",
     "react-dom": "latest",
-    "motion": "latest",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "stripe": "latest",
-    "@vercel/blob": "latest",
-    "zod": "latest",
-    "clsx": "latest",
     "tailwind-merge": "latest",
-    "lucide-react": "latest",
-    "class-variance-authority": "latest",
-    "@radix-ui/react-slot": "latest"
+    "zod": "latest"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "latest",
+    "@types/pg": "^8.23.1",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4"
+    "typescript": "latest"
   }
 }

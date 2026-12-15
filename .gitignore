@@ -8,3 +8,5 @@ out
 
 .vercel
 .env*
+skills-src/
+skills-dist/

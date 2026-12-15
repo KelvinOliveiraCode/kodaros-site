@@ -1,3 +1,82 @@
 # Kodaros Next
 
-Aplicacao Next.js da Kodaros. Skills privadas ficam no repositorio kodaros-skills.
+Site da Kodaros em Next.js 16 (App Router): catálogo de skills, checkout pela Stripe, área da conta, newsletter e notícias.
+
+## Rodar localmente
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Abre em http://localhost:3000. Sem as variáveis configuradas, as páginas de leitura funcionam e as rotas de compra, login e assinatura respondem com uma mensagem de configuração.
+
+## Variáveis de ambiente
+
+| Variável | Uso |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Checkout, verificação de sessão paga e webhook |
+| `STRIPE_WEBHOOK_SECRET` | Assinatura do webhook da Stripe |
+| `HOTMART_HOTTOK` | Validação do postback da Hotmart |
+| `PAYMENT_PROVIDER` | Opcional: `stripe` ou `hotmart` para forçar o provedor |
+| `BLOB_READ_WRITE_TOKEN` | Leitura dos pacotes privados de skills no Vercel Blob |
+| `DATABASE_URL` | Postgres de contas, compras, tokens de download e assinantes |
+| `NEXT_PUBLIC_SITE_URL` | Origem usada no retorno do checkout e na checagem de origem |
+
+## Banco de dados
+
+```bash
+npm run db:migrate
+```
+
+O schema fica em `db/schema.sql` e cria `users`, `sessions`, `purchases`, `download_tokens`, `processed_events` e `newsletter_subscribers`.
+
+## Skills
+
+O catálogo é `lib/skills.ts`. O id de cada skill é o contrato com o pacote privado e com o caminho no Blob (`private/skills/<id>.zip`). O preço é R$ 9,99 em centavos (999), moeda BRL.
+
+Para publicar pacotes já zipados:
+
+```bash
+npm run skills:upload -- ./skills-dist
+```
+
+Cada arquivo deve se chamar `<id>.zip` com o id presente no catálogo.
+
+## Stripe
+
+1. Configure `STRIPE_SECRET_KEY` e `NEXT_PUBLIC_SITE_URL`.
+2. Crie o endpoint do webhook em `/api/webhooks/stripe` ouvindo `checkout.session.completed` e `checkout.session.async_payment_succeeded`.
+3. Copie o segredo do endpoint para `STRIPE_WEBHOOK_SECRET`.
+4. Em desenvolvimento: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
+
+O checkout usa `price_data` inline, então não é preciso criar produto no painel da Stripe. A conta é ligada à compra pelo e-mail do pagamento.
+
+## Hotmart
+
+O checkout pode ser da Hotmart em vez da Stripe. O mapeamento fica em `content/commerce/hotmart-products.json` e o postback é recebido em `/api/webhooks/hotmart`. O passo a passo, incluindo o registro dos produtos e o Supabase, está em `docs/hotmart.md`.
+
+```bash
+node --experimental-strip-types scripts/hotmart-products.mjs
+```
+
+O script mostra quantas skills já estão mapeadas e gera o CSV do catálogo.
+
+## Newsletter e notícias
+
+- Edições: `content/newsletter/issues/<pasta>/final.md` e `meta.json`.
+- O índice e a leitura ficam em `/newsletter` e `/newsletter/[slug]`.
+- A área de notícias em `/noticias` deriva os recortes das edições publicadas.
+- A coleta diária e a edição de sábado estão descritas em `docs/newsletter-automation.md`.
+
+## Verificação
+
+```bash
+npm run typecheck
+npm run build
+```
+
+## Deploy
+
+O projeto roda na Vercel. Antes do deploy, configure as cinco variáveis acima no ambiente de produção e rode a migração no banco.

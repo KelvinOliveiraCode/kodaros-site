@@ -1,0 +1,122 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { SkillCard } from "@/components/skill-card";
+import { SKILL_CATEGORIES, type Skill, type SkillCategory } from "@/lib/skills";
+
+type Filter = SkillCategory | "todas";
+
+function normalize(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function SkillCatalog({ skills }: { skills: readonly Skill[] }) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<Filter>("todas");
+
+  const groups = useMemo(() => {
+    const term = normalize(query);
+    const matches = skills.filter((skill) => {
+      const inCategory = filter === "todas" || skill.category === filter;
+      if (!inCategory) return false;
+      if (term === "") return true;
+      return (
+        normalize(skill.name).includes(term) ||
+        normalize(skill.description).includes(term) ||
+        normalize(skill.category).includes(term)
+      );
+    });
+
+    return SKILL_CATEGORIES.map((category) => ({
+      category,
+      items: matches.filter((skill) => skill.category === category),
+    })).filter((group) => group.items.length > 0);
+  }, [skills, query, filter]);
+
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+
+  return (
+    <div>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="skill-search" className="text-sm font-bold text-fg">
+            Buscar no catálogo
+          </label>
+          <input
+            id="skill-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Ex.: SEO, segurança, newsletter"
+            className="min-h-12 w-full max-w-[520px] rounded-card border border-muted bg-transparent px-4 py-3 text-fg placeholder:text-muted"
+          />
+        </div>
+
+        <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={filter === "todas"}
+            onClick={() => setFilter("todas")}
+            className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
+          >
+            Todas
+          </button>
+          {SKILL_CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={filter === category}
+              onClick={() => setFilter(category)}
+              className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <p aria-live="polite" className="text-sm text-muted">
+          {total === 1 ? "1 skill encontrada" : total + " skills encontradas"}
+          {query.trim() !== "" ? " para “" + query.trim() + "”" : ""}
+        </p>
+      </div>
+
+      {total === 0 ? (
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-card bg-surface p-6">
+          <p className="text-fg">
+            Nenhuma skill corresponde a essa busca. Tente outro termo ou veja todas as categorias.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setFilter("todas");
+            }}
+            className="min-h-11 rounded-card border border-muted px-4 text-sm text-fg"
+          >
+            Limpar filtros
+          </button>
+        </div>
+      ) : (
+        groups.map((group) => (
+          <section key={group.category} aria-labelledby={"grupo-" + group.category} className="mt-12">
+            <h2
+              id={"grupo-" + group.category}
+              className="mb-5 text-[1.375rem] font-bold tracking-[-0.03em]"
+            >
+              {group.category}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((skill) => (
+                <SkillCard key={skill.id} skill={skill} />
+              ))}
+            </div>
+          </section>
+        ))
+      )}
+    </div>
+  );
+}

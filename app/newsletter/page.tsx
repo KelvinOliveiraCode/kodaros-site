@@ -1,150 +1,103 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsletterEdition } from "@/components/newsletter-edition";
-import { Reveal } from "@/components/reveal";
-import { Rich } from "@/components/rich-text";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { Wrap } from "@/components/wrap";
-import { Button } from "@/components/ui/button";
-import { Panel, PanelText, PanelTitle } from "@/components/ui/panel";
-import { Callout, Eyebrow, Lead, SectionTitle } from "@/components/ui/typography";
-import { agentesTopics } from "@/lib/content";
+import { formatEditionDate, listEditions } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
   title: "O Sinal Semanal",
   description:
-    "O Sinal Semanal é a curadoria técnica da kodaros sobre agentes de IA, operada pelo Hermes e revisada por humanos.",
+    "O Sinal Semanal é a newsletter da Kodaros sobre agentes de IA, com pesquisa diária, fontes verificadas e publicação aos sábados.",
 };
 
 export default function NewsletterPage() {
+  const editions = listEditions();
+  const [featured, ...rest] = editions;
+
   return (
     <>
-      <section className="pb-10 pt-10 text-center sm:pb-16 sm:pt-16">
+      <section className="pb-10 pt-10 sm:pb-16 sm:pt-16">
         <Wrap>
-          <Reveal>
-            <Eyebrow>Curadoria técnica</Eyebrow>
-            <h1 className="mx-auto mb-6 font-mono text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
-              O Sinal Semanal
-            </h1>
-            <Lead className="mx-auto text-[clamp(1rem,0.95rem+0.3vw,1.1875rem)]">
-              Uma curadoria técnica sobre o ecossistema de agentes de IA, operada pelo nosso bot
-              Hermes e revisada por humanos. Cada edição aponta o que mudou no trabalho com agentes e
-              o que isso exige de quem decide, constrói ou opera.
-            </Lead>
-          </Reveal>
-        </Wrap>
-      </section>
-
-      <section className="py-12 sm:py-20">
-        <Wrap>
-          <Reveal>
-            <SectionTitle>Como a curadoria é feita</SectionTitle>
-            <Lead className="mb-8">
-              O Hermes faz a primeira passagem sobre o material público e separa o que tem relação
-              com operação de agentes. A seleção não vira texto de forma automática. Um revisor
-              humano lê cada item, confere a fonte original e decide se o tema entra na edição.
-            </Lead>
-            <div className="prose-copy max-w-[72ch] text-[0.9375rem] text-muted">
-              <p>
-                O volume de material sobre agentes cresce depressa, e uma parte repetida anuncia a
-                mesma coisa com palavras diferentes. O Hermes lê esse volume e tira o que é
-                repetição. A revisão humana decide o que merece explicação. Quando a fonte não
-                confirma uma afirmação, o tema fica de fora.
-              </p>
-              <p>
-                O resultado é uma leitura curta, voltada para quem coloca agente em produção. Os
-                assuntos costumam passar por permissões, ferramentas, avaliação, guardrails e pontos
-                de revisão. São pontos que aparecem em qualquer projeto sério, independentemente do
-                modelo escolhido ou do fornecedor contratado.
-              </p>
-              <p>
-                A newsletter não substitui documentação e não promete resultado. Ela organiza o que
-                já existe em fontes verificáveis e mostra onde a decisão ainda precisa de uma pessoa.
-                Se um tema não pode ser conferido, ele não entra. Essa regra é mais simples do que
-                parece, e evita que uma edição vire uma lista de anúncios sem contexto.
-              </p>
+          <p className="mb-4 text-sm text-muted">Newsletter da Kodaros</p>
+          <h1 className="mb-6 max-w-[16ch] text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.045em]">
+            O Sinal Semanal
+          </h1>
+          <p className="max-w-[64ch] text-[1.0625rem] text-muted">
+            O que mudou no ecossistema de agentes de IA, com o link de cada afirmação. A pesquisa
+            acontece durante a semana, por agentes e bots, e a edição é revisada e publicada no site
+            todo sábado.
+          </p>
+          <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-5 text-sm">
+            <div>
+              <dt className="text-muted">Pesquisa</dt>
+              <dd className="mt-1 font-bold text-fg">Diária, durante a semana</dd>
             </div>
-            <Button asChild variant="secondary" className="mt-8">
-              <Link href="/skills">Ver as skills operacionais</Link>
-            </Button>
-          </Reveal>
+            <div>
+              <dt className="text-muted">Publicação</dt>
+              <dd className="mt-1 font-bold text-fg">Todos os sábados</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Regra</dt>
+              <dd className="mt-1 font-bold text-fg">Link aberto antes de entrar</dd>
+            </div>
+          </dl>
         </Wrap>
       </section>
 
-      <section className="py-12 sm:py-20">
-        <Wrap>
-          <Reveal>
-            <Eyebrow>Assinatura</Eyebrow>
-            <SectionTitle>Receba a próxima edição</SectionTitle>
-            <Lead className="mb-8">
-              A assinatura acontece por e-mail enquanto a plataforma da newsletter não entra no ar.
-              Você envia seu endereço e nós registramos o contato. Não há login, senha ou painel neste
-              momento.
-            </Lead>
-            <form
-              action="mailto:kodaros01@gmail.com?subject=Assinar%20O%20Sinal%20Semanal"
-              method="post"
-              encType="text/plain"
-              className="flex max-w-[620px] flex-col gap-3 sm:flex-row sm:items-stretch"
-            >
-              <label htmlFor="signup-email" className="sr-only">
-                Seu e-mail
-              </label>
-              <input
-                id="signup-email"
-                name="body"
-                type="email"
-                placeholder="voce@empresa.com"
-                autoComplete="email"
-                required
-                className="min-h-12 min-w-0 flex-1 rounded-card border border-line bg-transparent px-4 py-3 text-fg placeholder:text-muted"
-              />
-              <Button type="submit">Assinar pelo e-mail</Button>
-            </form>
-            <p className="mt-3 text-[0.8125rem] text-muted">
-              Assinatura enviada por e-mail enquanto a plataforma da newsletter não entra no ar. O
-              envio abre seu aplicativo de e-mail, com o endereço preenchido.
-            </p>
-          </Reveal>
-        </Wrap>
-      </section>
+      {featured ? (
+        <section className="py-8 sm:py-12">
+          <Wrap>
+            <article className="rounded-card bg-surface p-6 sm:p-10">
+              <p className="text-sm text-muted">
+                {featured.kind === "capitulo" ? "Comece por aqui" : "Última edição"}
+              </p>
+              <h2 className="mt-3 max-w-[26ch] text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-[1.12] tracking-[-0.03em]">
+                {featured.title}
+              </h2>
+              <p className="mt-4 max-w-[62ch] text-muted">{featured.summary}</p>
+              <p className="mt-5 text-sm text-muted">{formatEditionDate(featured.publishedAt)}</p>
+              <Link
+                href={"/newsletter/" + featured.slug}
+                className="mt-7 inline-flex min-h-11 items-center rounded-card border border-fg bg-fg px-5 text-sm font-bold text-ink"
+              >
+                Ler agora
+              </Link>
+            </article>
+          </Wrap>
+        </section>
+      ) : null}
 
-      <NewsletterEdition />
-
-      <section className="py-12 sm:py-20">
-        <Wrap>
-          <Reveal>
-            <SectionTitle>Temas recorrentes</SectionTitle>
-            <Lead className="mb-8">
-              As seis áreas abaixo aparecem com frequência na curadoria e servem de referência para
-              ler qualquer edição.
-            </Lead>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {agentesTopics.map((topic) => (
-                <Panel key={topic.title}>
-                  <PanelTitle href={topic.href}>{topic.title}</PanelTitle>
-                  {topic.text ? (
-                    <PanelText>
-                      <Rich value={topic.text} />
-                    </PanelText>
-                  ) : null}
-                </Panel>
+      {rest.length > 0 ? (
+        <section className="py-8 sm:py-12">
+          <Wrap>
+            <h2 className="mb-6 text-[1.375rem] font-bold tracking-[-0.03em]">Edições anteriores</h2>
+            <ul className="flex flex-col">
+              {rest.map((edition) => (
+                <li key={edition.slug}>
+                  <Link
+                    href={"/newsletter/" + edition.slug}
+                    className="flex min-h-11 flex-col gap-1 py-5 text-fg hover:text-muted"
+                  >
+                    <span className="text-[1.0625rem] font-bold">{edition.title}</span>
+                    <span className="text-sm text-muted">{formatEditionDate(edition.publishedAt)}</span>
+                    <span className="max-w-[68ch] text-sm text-muted">{edition.summary}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-            <Callout className="mt-10 text-[0.9375rem]">
-              <p>
-                Para receber a próxima edição, use o formulário acima. Para falar sobre um projeto
-                de agentes, escreva para{" "}
-                <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-muted underline-offset-4">
-                  kodaros01@gmail.com
-                </a>{" "}
-                ou abra a{" "}
-                <Link href="/contato" className="text-fg underline decoration-muted underline-offset-4">
-                  página de contato
-                </Link>
-                .
-              </p>
-            </Callout>
-          </Reveal>
+            </ul>
+          </Wrap>
+        </section>
+      ) : null}
+
+      <section className="py-12 sm:py-20">
+        <Wrap>
+          <h2 className="mb-4 text-[1.375rem] font-bold tracking-[-0.03em]">Aviso de nova edição</h2>
+          <p className="mb-6 max-w-[62ch] text-muted">
+            A edição sai no site aos sábados. Deixe seu e-mail para entrar na lista de aviso. O envio
+            automático entra no ar quando o provedor de e-mail for configurado. A leitura continua
+            aberta, sem cadastro.
+          </p>
+          <NewsletterSignup />
         </Wrap>
       </section>
     </>

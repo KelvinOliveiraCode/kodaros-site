@@ -32,6 +32,7 @@ const columns = [
     links: [
       { href: "/servicos", label: "Serviços" },
       { href: "/sobre", label: "Sobre" },
+      { href: "/entrar", label: "Entrar" },
       { href: "/contato", label: "Contato" },
     ],
   },
@@ -107,12 +108,8 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6 text-xs text-muted sm:mt-24">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 text-xs text-muted sm:mt-24">
           <p>© 2026 kodaros. Todos os direitos reservados.</p>
-          <p className="inline-flex items-center gap-2.5">
-            <span aria-hidden="true" className="inline-block h-[7px] w-[7px] rounded-full bg-status" />
-            Operando agentes em produção
-          </p>
           <p>Feito pela kodaros</p>
         </div>
       </Wrap>

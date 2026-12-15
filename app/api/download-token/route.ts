@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { z } from "zod";
-import { DOWNLOAD_TOKEN_TTL_MS, grant, issueDownloadToken } from "@/lib/entitlements";
+import {
+  DOWNLOAD_TOKEN_TTL_MS,
+  grantFromCheckoutSession,
+  issueDownloadToken,
+} from "@/lib/entitlements";
 import { getStripeClient, skillIdSchema } from "@/lib/payment";
 import { rateLimit } from "@/lib/security";
 
@@ -48,16 +52,15 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Skill does not match checkout session" }, { status: 403 });
   }
 
-  const email = session.customer_details?.email ?? session.customer_email;
-  if (!email) {
-    return NextResponse.json({ error: "Checkout session has no email" }, { status: 422 });
-  }
-
   try {
-    grant(email, parsed.data.skillId);
-    const token = issueDownloadToken(email, parsed.data.skillId);
+    const granted = await grantFromCheckoutSession(session);
+    if (!granted) {
+      return NextResponse.json({ error: "Checkout session has no email" }, { status: 422 });
+    }
+
+    const token = await issueDownloadToken(granted.email, granted.skillId);
     return NextResponse.json(
-      { token, expiresAt: new Date(Date.now() + DOWNLOAD_TOKEN_TTL_MS).toISOString() },
+      { token, email: granted.email, expiresAt: new Date(Date.now() + DOWNLOAD_TOKEN_TTL_MS).toISOString() },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

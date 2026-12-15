@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { hasProcessedEvent, grant, markEventProcessed } from "@/lib/entitlements";
-import { getStripeClient, skillIdSchema } from "@/lib/payment";
+import {
+  grantFromCheckoutSession,
+  hasProcessedEvent,
+  markEventProcessed,
+} from "@/lib/entitlements";
+import { getStripeClient } from "@/lib/payment";
 import { requireEnv } from "@/lib/security";
 
 export const runtime = "nodejs";
@@ -26,7 +30,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Invalid Stripe signature" }, { status: 400 });
   }
 
-  if (hasProcessedEvent(event.id)) {
+  if (await hasProcessedEvent(event.id)) {
     return NextResponse.json({ received: true, duplicate: true });
   }
 
@@ -35,23 +39,19 @@ export async function POST(request: Request): Promise<NextResponse> {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session;
-        if (session.payment_status !== "paid") {
-          break;
-        }
-        const skillId = skillIdSchema.safeParse(session.metadata?.skillId);
-        const email = session.customer_details?.email ?? session.customer_email;
-        if (skillId.success && email) {
-          grant(email, skillId.data);
+        if (session.payment_status === "paid") {
+          await grantFromCheckoutSession(session);
         }
         break;
       }
       default:
         break;
     }
-  } catch {
+  } catch (error) {
+    console.error("webhook processing failed", error instanceof Error ? error.message : "unknown error");
     return NextResponse.json({ error: "Webhook processing failed" }, { status: 500 });
   }
 
-  markEventProcessed(event.id);
+  await markEventProcessed(event.id);
   return NextResponse.json({ received: true });
 }

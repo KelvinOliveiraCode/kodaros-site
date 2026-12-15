@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { consumeDownloadToken } from "@/lib/entitlements";
 import { skillIdSchema } from "@/lib/payment";
-import { createSignedDownloadUrl } from "@/lib/storage";
 import { rateLimit } from "@/lib/security";
+import { createSignedDownloadUrl } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,7 +20,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Invalid download request" }, { status: 400 });
   }
 
-  const email = consumeDownloadToken(token, skillId.data);
+  const email = await consumeDownloadToken(token, skillId.data);
   if (email === null) {
     return NextResponse.json({ error: "Invalid or expired download token" }, { status: 401 });
   }

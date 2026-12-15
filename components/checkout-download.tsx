@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -8,7 +9,7 @@ const PENDING_SKILL_KEY = "kodaros:pendingSkillId";
 type DownloadState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "ready"; url: string }
+  | { kind: "ready"; url: string; email: string | null }
   | { kind: "error"; message: string };
 
 function readField(data: unknown, key: string): string | null {
@@ -81,13 +82,15 @@ export function CheckoutDownload() {
           throw new Error("Não foi possível liberar o download. Confira o e-mail do pagamento.");
         }
 
-        const token = readField(await tokenResponse.json(), "token");
+        const tokenBody = await tokenResponse.json();
+        const token = readField(tokenBody, "token");
+        const email = readField(tokenBody, "email");
         if (token === null) {
           throw new Error("O serviço não devolveu um token de download.");
         }
 
         const downloadResponse = await fetch(
-          `/api/download?skillId=${encodeURIComponent(skillId)}`,
+          "/api/download?skillId=" + encodeURIComponent(skillId),
           {
             headers: { "x-download-token": token },
             signal: controller.signal,
@@ -102,7 +105,7 @@ export function CheckoutDownload() {
           throw new Error("O serviço não devolveu um endereço de download.");
         }
 
-        setState({ kind: "ready", url });
+        setState({ kind: "ready", url, email });
       } catch (cause) {
         if (controller.signal.aborted) {
           return;
@@ -123,26 +126,35 @@ export function CheckoutDownload() {
   }
 
   return (
-    <div className="mb-8 text-left">
-      <div className="rounded-card border border-line bg-surface p-5">
-        <p className="mb-2 font-mono text-[0.75rem] tracking-[-0.03em] text-muted">
-          Pedido confirmado
-        </p>
+    <div className="mb-8">
+      <div className="rounded-card bg-surface p-5 sm:p-6">
+        <p className="mb-2 text-sm text-muted">Pedido confirmado</p>
         <div aria-live="polite" role="status">
-          {state.kind === "loading" && (
-            <p className="text-[0.9375rem] text-fg">Preparando seu download...</p>
-          )}
+          {state.kind === "loading" && <p className="text-[0.9375rem] text-fg">Preparando seu download...</p>}
           {state.kind === "ready" && (
-            <a
-              href={state.url}
-              className="inline-flex min-h-[46px] items-center justify-center rounded-card border border-fg bg-fg px-5 py-3 font-mono text-[0.8125rem] font-semibold text-ink hover:border-muted hover:bg-muted"
-            >
-              Baixar skill
-            </a>
+            <div className="flex flex-col items-start gap-3">
+              <a
+                href={state.url}
+                className="inline-flex min-h-[46px] items-center justify-center rounded-card border border-fg bg-fg px-5 py-3 text-sm font-bold text-ink"
+              >
+                Baixar skill
+              </a>
+              <p className="text-sm text-muted">
+                O link expira em menos de um minuto.{" "}
+                {state.email ? (
+                  <>
+                    Para baixar de novo depois, crie uma conta com{" "}
+                    <strong className="text-fg">{state.email}</strong>.{" "}
+                    <Link href="/entrar" className="text-fg underline decoration-line underline-offset-4">
+                      Criar conta ou entrar
+                    </Link>
+                    .
+                  </>
+                ) : null}
+              </p>
+            </div>
           )}
-          {state.kind === "error" && (
-            <p className="text-[0.9375rem] text-fg">{state.message}</p>
-          )}
+          {state.kind === "error" && <p className="text-[0.9375rem] text-fg">{state.message}</p>}
         </div>
       </div>
     </div>

@@ -1,38 +1,19 @@
 import { randomBytes } from "node:crypto";
 import Stripe from "stripe";
 import { z } from "zod";
+import {
+  SKILL_BY_ID,
+  SKILL_CURRENCY,
+  SKILL_PRICE_CENTS,
+  isSkillId,
+} from "./skills";
 
-export const SKILL_PRICE_CENTS = 999;
-export const SKILL_CURRENCY = "brl";
+export { SKILL_CURRENCY, SKILL_PRICE_CENTS };
+export { SKILL_IDS } from "./skills";
 
-// Skill ids are the shared contract with the private kodaros-skills repository.
-export const SKILL_IDS = [
-  "koda-antislop",
-  "koda-docs",
-  "koda-brainstorm",
-  "koda-context",
-  "koda-research",
-  "koda-keywords",
-  "koda-seo",
-  "koda-ux",
-  "koda-diagram",
-  "koda-frontend",
-  "koda-landing",
-  "koda-motion",
-  "koda-webdesign",
-  "koda-containers",
-  "koda-mobile",
-  "koda-gitflow",
-  "koda-data",
-  "koda-browser",
-  "koda-prompt",
-  "koda-tdd",
-  "koda-qa",
-] as const;
-
-export type SkillId = (typeof SKILL_IDS)[number];
-
-export const skillIdSchema = z.enum(SKILL_IDS);
+export const skillIdSchema = z
+  .string()
+  .refine(isSkillId, { message: "Unknown skill" });
 
 export const checkoutSchema = z.object({
   skillId: skillIdSchema,
@@ -80,6 +61,10 @@ function integrationIdentifier(): string {
 export async function createCheckoutSession(input: unknown): Promise<{ url: string; sessionId: string }> {
   const { skillId, email } = checkoutSchema.parse(input);
   const origin = siteOrigin();
+  const skill = SKILL_BY_ID.get(skillId);
+  if (!skill) {
+    throw new Error("Unknown skill");
+  }
 
   const session = await getStripeClient().checkout.sessions.create({
     mode: "payment",
@@ -89,14 +74,20 @@ export async function createCheckoutSession(input: unknown): Promise<{ url: stri
         price_data: {
           currency: SKILL_CURRENCY,
           unit_amount: SKILL_PRICE_CENTS,
-          product_data: { name: "Kodaros " + skillId },
+          product_data: {
+            name: skill.name,
+            description: skill.description.slice(0, 240),
+          },
         },
       },
     ],
     customer_email: email,
     client_reference_id: skillId,
     metadata: email ? { skillId, email } : { skillId },
-    success_url: origin + "/skills?checkout=success&session_id={CHECKOUT_SESSION_ID}&skillId=" + skillId,
+    success_url:
+      origin +
+      "/skills?checkout=success&session_id={CHECKOUT_SESSION_ID}&skillId=" +
+      encodeURIComponent(skillId),
     cancel_url: origin + "/skills?checkout=cancelled",
     integration_identifier: integrationIdentifier(),
   });

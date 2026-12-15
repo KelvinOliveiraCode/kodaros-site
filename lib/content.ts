@@ -1,3 +1,5 @@
+import { FEATURED_SKILLS } from "./skills";
+
 export type RichSegment = string | { text: string; href: string };
 
 export type RichText = RichSegment[];
@@ -31,74 +33,13 @@ const link = (before: string, text: string, href: string, after = ""): RichText 
   after,
 ];
 
-export const SKILL_PRICE = "R$ 9,99";
+export const featuredSkills = FEATURED_SKILLS;
 
-export type Skill = { name: string; description: string; category: string };
-
-export type SkillGroup = { title: string; lead: string; items: Skill[] };
-
-export const skillGroups: SkillGroup[] = [
-  {
-    title: "Conteúdo e qualidade",
-    lead: "Texto, documentação e filtros de qualidade antes da publicação.",
-    items: [
-      { name: "koda-antislop", description: "Filtro de interface, texto, código e acessibilidade com portões de precisão.", category: "Conteúdo e qualidade" },
-      { name: "koda-docs", description: "Documentação técnica, guias e changelog ligados ao código publicado.", category: "Conteúdo e qualidade" },
-    ],
-  },
-  {
-    title: "Estratégia e pesquisa",
-    lead: "Da pergunta certa à evidência rastreável.",
-    items: [
-      { name: "koda-brainstorm", description: "Exploração de intenção antes de escrever a especificação.", category: "Estratégia e pesquisa" },
-      { name: "koda-context", description: "Consulta de documentação versionada de bibliotecas e plataformas.", category: "Estratégia e pesquisa" },
-      { name: "koda-research", description: "Investigação em várias frentes com fonte por afirmação.", category: "Estratégia e pesquisa" },
-      { name: "koda-keywords", description: "Descoberta e agrupamento de termos de busca por intenção.", category: "Estratégia e pesquisa" },
-      { name: "koda-seo", description: "Auditoria orgânica e relatório priorizado por impacto.", category: "Estratégia e pesquisa" },
-      { name: "koda-ux", description: "Pesquisa de uso e direção de experiência com decisões justificadas.", category: "Estratégia e pesquisa" },
-    ],
-  },
-  {
-    title: "Design e interface",
-    lead: "Direção visual, sistema de tokens e entrega de página.",
-    items: [
-      { name: "koda-diagram", description: "Diagramas técnicos e conceituais em SVG com estilo consistente.", category: "Design e interface" },
-      { name: "koda-frontend", description: "Construção de interface sobre tokens semânticos do design system.", category: "Design e interface" },
-      { name: "koda-landing", description: "Página de produto do brief à publicação, com copy e verificação.", category: "Design e interface" },
-      { name: "koda-motion", description: "Movimento para interface e vídeo com propósito definido.", category: "Design e interface" },
-      { name: "koda-webdesign", description: "Direção de estilo e sistema de design para páginas web.", category: "Design e interface" },
-    ],
-  },
-  {
-    title: "Engenharia e plataforma",
-    lead: "Execução isolada, versionamento, dados e automação de navegador.",
-    items: [
-      { name: "koda-containers", description: "Infraestrutura local e isolamento de execução de agentes.", category: "Engenharia e plataforma" },
-      { name: "koda-mobile", description: "Aplicativos móveis, build e publicação nas lojas.", category: "Engenharia e plataforma" },
-      { name: "koda-gitflow", description: "Fluxo Git da issue ao merge, com revisão e histórico verificável.", category: "Engenharia e plataforma" },
-      { name: "koda-data", description: "Schema, migração e acesso em Postgres com segurança de acesso.", category: "Engenharia e plataforma" },
-      { name: "koda-browser", description: "Automação de navegador e teste de interface com evidência.", category: "Engenharia e plataforma" },
-      { name: "koda-prompt", description: "Engenharia de prompt com avaliação e teste de red team.", category: "Engenharia e plataforma" },
-    ],
-  },
-  {
-    title: "Testes e verificação",
-    lead: "Prova antes de declarar pronto.",
-    items: [
-      { name: "koda-tdd", description: "Teste primeiro, implementação mínima e refactor com comportamento preservado.", category: "Testes e verificação" },
-      { name: "koda-qa", description: "Verificação com juiz externo antes de declarar pronto.", category: "Testes e verificação" },
-    ],
-  },
-];
-
-export const homeSkillPanels: PanelItem[] = [
-  { title: "Koda-Prospect", text: p("Qualificação autônoma de leads B2B e enriquecimento de dados em tempo real."), meta: "Prospecção" },
-  { title: "Hermes-Sync", text: p("Gateway de comunicação multi-plataforma. Conecta agentes a WhatsApp, Telegram e Slack."), meta: "Comunicação" },
-  { title: "Deep-Refactor", text: p("Auditoria de código e refatoração profunda para pipelines complexos."), meta: "Engenharia" },
-  { title: "Koda-Scribe", text: p("Geração de conteúdo técnico, newsletters e posts para LinkedIn com tom de voz consistente."), meta: "Conteúdo" },
-  { title: "RAG-Guard", text: p("Agente de suporte com validação em 4 camadas para setores regulados."), meta: "Segurança" },
-  { title: "Pix-Collect", text: p("Agente de conciliação financeira e geração de links de pagamento, em breve."), meta: "Finanças" },
-];
+export const homeSkillPanels: PanelItem[] = featuredSkills.map((skill) => ({
+  title: skill.name,
+  text: p(skill.description),
+  meta: skill.category,
+}));
 
 export const agentesMap: PanelItem[] = [
   { title: "Conceitos", href: "/agentes/conceitos", text: p("As peças que compõem um agente: loop de execução, ferramentas, memória, estado, planejamento, handoff, autonomia supervisionada, persistência e operação com mais de um agente."), meta: "Fundamento" },

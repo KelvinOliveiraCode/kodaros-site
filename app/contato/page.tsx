@@ -143,8 +143,8 @@ export default function ContatoPage() {
                 <Link href="/newsletter" className="text-fg underline decoration-muted underline-offset-4">
                   newsletter O Sinal Semanal
                 </Link>{" "}
-                reúne curadoria técnica operada pelo Hermes e revisada por humanos. A edição #042,
-                por exemplo, discute a passagem dos prompts mágicos para a operação de sistemas.
+                reúne a coleta diária feita por agentes e bots, a checagem de cada fonte e a edição
+                publicada aos sábados. O Capítulo 0 explica o formato e pode ser lido sem cadastro.
               </p>
             </div>
             <nav aria-label="Leituras relacionadas" className="flex flex-wrap gap-x-6 gap-y-2">

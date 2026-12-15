@@ -55,18 +55,18 @@ export default function SobrePage() {
                 do início do trabalho.
               </p>
               <p>
-                A segunda frente é de material publicado. O ecossistema inclui o KodaGrid, 53
-                ferramentas gratuitas, um mostruário com 50 modelos de site e o Garimpo. São projetos
-                que podem ser abertos e examinados, em vez de citados como prova abstrata. A intenção
-                é simples: quando uma página afirma que algo foi construído, o visitante precisa ter
+                A segunda frente é de material publicado. O ecossistema inclui o KodaGrid, as
+                ferramentas gratuitas, o mostruário de modelos de site e o Garimpo. São projetos que
+                podem ser abertos e examinados, em vez de citados como prova abstrata. A intenção é
+                simples: quando uma página afirma que algo foi construído, o visitante precisa ter
                 onde conferir.
               </p>
               <p>
                 Da mesma forma, a área de skills reúne unidades de trabalho com entrada, saída e
-                critério de aceite. Koda-Prospect, Hermes-Sync, Deep-Refactor, Koda-Scribe, RAG-Guard
-                e Pix-Collect mostram como esse vocabulário é aplicado em prospecção, comunicação,
-                engenharia, conteúdo, segurança e finanças. O catálogo é a ponte entre o que a
-                kodaros usa internamente e o que oferece aos clientes.
+                critério de aceite. Revisão de código, pesquisa web, auditoria de SEO, revisão
+                anti-slop, avaliação de modelos e brief de projeto são exemplos do vocabulário
+                aplicado em engenharia, pesquisa, design, segurança e decisão. O catálogo é a ponte
+                entre o que a kodaros usa internamente e o que oferece aos clientes.
               </p>
             </div>
           </Reveal>
@@ -109,10 +109,10 @@ export default function SobrePage() {
                 que permitem dizer se o agente está pronto para operar.
               </p>
               <p>
-                Esse mesmo raciocínio aparece na newsletter O Sinal Semanal. A curadoria é operada
-                pelo Hermes e revisada por humanos, com a regra de que fonte não confirmada não entra
-                na edição. A edição #042, por exemplo, trata da passagem dos prompts mágicos para a
-                operação de sistemas, tema que atravessa conceitos, guardrails e avaliação.
+                Esse mesmo raciocínio aparece na newsletter O Sinal Semanal. A coleta roda durante
+                a semana com agentes e bots, cada link é aberto antes de entrar e a edição sai aos
+                sábados. O Capítulo 0 descreve o formato e a regra editorial: fonte não confirmada
+                não entra na edição.
               </p>
               <p>
                 Quando uma empresa procura a kodaros, o ponto de partida é o problema concreto. Pode

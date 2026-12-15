@@ -1,5 +1,6 @@
 import { issueSignedToken, presignUrl } from "@vercel/blob";
-import { SKILL_IDS, skillIdSchema, type SkillId } from "./payment";
+import { SKILL_IDS, type SkillId } from "./skills";
+import { skillIdSchema } from "./payment";
 import { requireEnv } from "./security";
 
 export const SIGNED_URL_TTL_SECONDS = 60;

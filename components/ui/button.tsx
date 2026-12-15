@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "border-fg bg-fg text-ink hover:border-muted hover:bg-muted",
-        secondary: "border-line bg-transparent text-fg hover:border-accent",
-        cta: "rounded-full border-fg bg-fg px-6 text-ink hover:border-muted hover:bg-muted",
+        secondary: "border-muted bg-transparent text-fg hover:border-accent",
+        cta: "border-fg bg-fg px-6 text-ink hover:border-muted hover:bg-muted",
         ghost: "border-transparent bg-transparent text-muted hover:text-fg",
       },
       size: {
         default: "",
-        sm: "min-h-[40px] px-4",
+        sm: "min-h-[44px] px-4",
       },
     },
     defaultVariants: { variant: "primary", size: "default" },

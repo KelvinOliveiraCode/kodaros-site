@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { AccountLink } from "@/components/account-link";
 import { cn } from "@/components/cn";
 import { Button } from "@/components/ui/button";
 import { Wrap } from "@/components/wrap";
@@ -45,7 +46,7 @@ export function SiteHeader() {
   return (
     <header id="topo" className="py-4 sm:py-6">
       <Wrap>
-        <div className="flex items-center justify-between gap-3 rounded-full border border-line bg-surface px-3 py-1.5 sm:px-4">
+        <div className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface px-3 py-1.5 sm:px-4">
           <Link
             href="/"
             aria-label="kodaros, início"
@@ -68,9 +69,12 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <Button asChild variant="cta" className="hidden lg:inline-flex">
-            <Link href="/contato">Falar com a kodaros</Link>
-          </Button>
+          <div className="hidden items-center gap-2 lg:flex">
+            <AccountLink className={navLinkClass("/entrar")} />
+            <Button asChild variant="cta">
+              <Link href="/contato">Falar com a kodaros</Link>
+            </Button>
+          </div>
 
           <button
             type="button"
@@ -78,7 +82,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-card border border-line bg-surface lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
@@ -87,6 +91,7 @@ export function SiteHeader() {
 
       <nav id="mobile-menu" aria-label="Menu mobile" hidden={!open} className="wrap pb-5 pt-3">
         <div className="flex flex-col">
+          <AccountLink className="flex min-h-11 items-center font-mono text-sm text-muted transition-colors duration-150 hover:text-fg" />
           {[...links, { href: "/contato", label: "Contato" }].map((link) => (
             <Link
               key={link.href}
