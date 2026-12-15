@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLang } from "@/components/language";
 
 const PENDING_SKILL_KEY = "kodaros:pendingSkillId";
 
@@ -37,6 +38,7 @@ function clearStoredSkill() {
 }
 
 export function CheckoutDownload() {
+  const lang = useLang();
   const params = useSearchParams();
   const checkout = params.get("checkout");
   const sessionId = params.get("session_id");
@@ -62,7 +64,10 @@ export function CheckoutDownload() {
     if (skillId === null) {
       setState({
         kind: "error",
-        message: "Não identificamos a skill comprada. Volte ao checkout para recuperar o link.",
+        message:
+          lang === "pt"
+            ? "Não identificamos a skill comprada. Volte ao checkout para recuperar o link."
+            : "We could not identify the purchased skill. Go back to checkout to recover the link.",
       });
       return;
     }
@@ -79,14 +84,22 @@ export function CheckoutDownload() {
           signal: controller.signal,
         });
         if (!tokenResponse.ok) {
-          throw new Error("Não foi possível liberar o download. Confira o e-mail do pagamento.");
+          throw new Error(
+            lang === "pt"
+              ? "Não foi possível liberar o download. Confira o e-mail do pagamento."
+              : "The download could not be released. Check the payment email.",
+          );
         }
 
         const tokenBody = await tokenResponse.json();
         const token = readField(tokenBody, "token");
         const email = readField(tokenBody, "email");
         if (token === null) {
-          throw new Error("O serviço não devolveu um token de download.");
+          throw new Error(
+            lang === "pt"
+              ? "O serviço não devolveu um token de download."
+              : "The service did not return a download token.",
+          );
         }
 
         const downloadResponse = await fetch(
@@ -97,12 +110,20 @@ export function CheckoutDownload() {
           },
         );
         if (!downloadResponse.ok) {
-          throw new Error("Não foi possível gerar o link de download. Tente novamente.");
+          throw new Error(
+            lang === "pt"
+              ? "Não foi possível gerar o link de download. Tente novamente."
+              : "The download link could not be generated. Try again.",
+          );
         }
 
         const url = readField(await downloadResponse.json(), "url");
         if (url === null) {
-          throw new Error("O serviço não devolveu um endereço de download.");
+          throw new Error(
+            lang === "pt"
+              ? "O serviço não devolveu um endereço de download."
+              : "The service did not return a download address.",
+          );
         }
 
         setState({ kind: "ready", url, email });
@@ -112,14 +133,19 @@ export function CheckoutDownload() {
         }
         setState({
           kind: "error",
-          message: cause instanceof Error ? cause.message : "Não foi possível preparar o download.",
+          message:
+            cause instanceof Error
+              ? cause.message
+              : lang === "pt"
+                ? "Não foi possível preparar o download."
+                : "The download could not be prepared.",
         });
       }
     };
 
     void prepareDownload();
     return () => controller.abort();
-  }, [checkout, sessionId, skillIdParam]);
+  }, [checkout, sessionId, skillIdParam, lang]);
 
   if (checkout !== "success" || sessionId === null || sessionId === "") {
     return null;
@@ -128,25 +154,33 @@ export function CheckoutDownload() {
   return (
     <div className="mb-8">
       <div className="rounded-card bg-surface p-5 sm:p-6">
-        <p className="mb-2 text-sm text-muted">Pedido confirmado</p>
+        <p className="mb-2 text-sm text-muted">{lang === "pt" ? "Pedido confirmado" : "Order confirmed"}</p>
         <div aria-live="polite" role="status">
-          {state.kind === "loading" && <p className="text-[0.9375rem] text-fg">Preparando seu download...</p>}
+          {state.kind === "loading" && (
+            <p className="text-[0.9375rem] text-fg">
+              {lang === "pt" ? "Preparando seu download..." : "Preparing your download..."}
+            </p>
+          )}
           {state.kind === "ready" && (
             <div className="flex flex-col items-start gap-3">
               <a
                 href={state.url}
                 className="inline-flex min-h-[46px] items-center justify-center rounded-card border border-fg bg-fg px-5 py-3 text-sm font-bold text-ink"
               >
-                Baixar skill
+                {lang === "pt" ? "Baixar skill" : "Download skill"}
               </a>
               <p className="text-sm text-muted">
-                O link expira em menos de um minuto.{" "}
+                {lang === "pt"
+                  ? "O link expira em menos de um minuto."
+                  : "The link expires in less than a minute."}{" "}
                 {state.email ? (
                   <>
-                    Para baixar de novo depois, crie uma conta com{" "}
+                    {lang === "pt"
+                      ? "Para baixar de novo depois, crie uma conta com"
+                      : "To download again later, create an account with"}{" "}
                     <strong className="text-fg">{state.email}</strong>.{" "}
                     <Link href="/entrar" className="text-fg underline decoration-line underline-offset-4">
-                      Criar conta ou entrar
+                      {lang === "pt" ? "Criar conta ou entrar" : "Create an account or sign in"}
                     </Link>
                     .
                   </>

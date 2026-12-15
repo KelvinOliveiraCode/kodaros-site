@@ -221,3 +221,11 @@
 .prose-newsletter th {
   color: var(--color-fg);
 }
+
+html[data-lang="en"] .lang-pt {
+  display: none !important;
+}
+
+html:not([data-lang="en"]) .lang-en {
+  display: none !important;
+}

@@ -39,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={sans.variable + " " + mono.variable}>
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
+        <script dangerouslySetInnerHTML={{ __html: "(function () {\n  try {\n    var param = new URLSearchParams(window.location.search).get(\"lang\");\n    var saved = window.localStorage.getItem(\"kodaros-lang\");\n    var lang = param === \"en\" || param === \"pt\" ? param : saved === \"en\" ? \"en\" : \"pt\";\n    document.documentElement.dataset.lang = lang;\n    document.documentElement.lang = lang === \"pt\" ? \"pt-BR\" : \"en-US\";\n  } catch (error) {\n    document.documentElement.dataset.lang = \"pt\";\n  }\n})();" }} />
         <SkipLink />
         <SiteHeader />
         <main id="conteudo" tabIndex={-1} className="pb-4">

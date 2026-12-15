@@ -1,4 +1,4 @@
-import { getEdition, listEditions } from "./newsletter";
+import { getEdition, listEditions, type Lang } from "./newsletter";
 
 export type NewsItem = {
   id: string;
@@ -11,7 +11,7 @@ export type NewsItem = {
   date: string;
 };
 
-let cache: NewsItem[] | null = null;
+const caches: Record<Lang, NewsItem[] | null> = { pt: null, en: null };
 
 function slugify(value: string): string {
   return value
@@ -30,14 +30,16 @@ function truncate(value: string, max: number): string {
   return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trimEnd() + "...";
 }
 
-function parseEdition(slug: string): NewsItem[] {
+function parseEdition(slug: string, lang: Lang): NewsItem[] {
   const edition = getEdition(slug);
   if (!edition) return [];
 
+  const body = lang === "pt" ? edition.body : edition.bodyEn;
+  const label = lang === "pt" ? edition.label : edition.labelEn;
   const items: NewsItem[] = [];
   let section = "";
 
-  for (const block of edition.body.split(/\n{2,}/)) {
+  for (const block of body.split(/\n{2,}/)) {
     const trimmed = block.trim();
     if (trimmed === "") continue;
 
@@ -65,7 +67,7 @@ function parseEdition(slug: string): NewsItem[] {
       url: link[2],
       source: link[1],
       section,
-      edition: edition.label,
+      edition: label,
       date: edition.publishedAt,
     });
   }
@@ -73,13 +75,13 @@ function parseEdition(slug: string): NewsItem[] {
   return items;
 }
 
-function loadNews(): NewsItem[] {
-  if (cache) return cache;
+function loadNews(lang: Lang): NewsItem[] {
+  if (caches[lang]) return caches[lang] as NewsItem[];
 
   const byUrl = new Map<string, NewsItem>();
   for (const edition of listEditions()) {
     if (edition.kind !== "edicao") continue;
-    for (const item of parseEdition(edition.slug)) {
+    for (const item of parseEdition(edition.slug, lang)) {
       const existing = byUrl.get(item.url);
       if (!existing || existing.date < item.date) {
         byUrl.set(item.url, item);
@@ -87,24 +89,24 @@ function loadNews(): NewsItem[] {
     }
   }
 
-  cache = [...byUrl.values()].sort((a, b) =>
+  caches[lang] = [...byUrl.values()].sort((a, b) =>
     a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title),
   );
-  return cache;
+  return caches[lang] as NewsItem[];
 }
 
-export function listNews(limit?: number): NewsItem[] {
-  const items = loadNews();
+export function listNews(lang: Lang = "pt", limit?: number): NewsItem[] {
+  const items = loadNews(lang);
   return typeof limit === "number" ? items.slice(0, limit) : items;
 }
 
 export function getNewsItem(id: string): NewsItem | null {
-  return loadNews().find((item) => item.id === id) ?? null;
+  return [...loadNews("pt"), ...loadNews("en")].find((item) => item.id === id) ?? null;
 }
 
-export function formatNewsDate(date: string): string {
+export function formatNewsDate(date: string, lang: Lang = "pt"): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en-US", {
     day: "2-digit",
     month: "short",
     timeZone: "America/Sao_Paulo",

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SkillPurchase } from "@/components/skill-purchase";
 import { Wrap } from "@/components/wrap";
+import { T } from "@/components/t";
 import { SKILL_BY_ID, SKILL_CATALOG, SKILLS_COMING_SOON } from "@/lib/skills";
+import { CATEGORY_EN, SKILL_EN } from "@/lib/skills.en";
 
 export function generateStaticParams() {
   return SKILL_CATALOG.map((skill) => ({ id: skill.id }));
@@ -37,28 +39,30 @@ export default async function SkillDetailPage({
     <article className="pb-16 pt-10 sm:pt-16">
       <Wrap>
         <Link href="/skills" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg">
-          Catálogo de skills
+          <T pt="Catálogo de skills" en="Skills catalog" />
         </Link>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <div>
-            <p className="text-sm text-muted">{skill.category}</p>
+            <p className="text-sm text-muted"><T pt={skill.category} en={CATEGORY_EN[skill.category] ?? skill.category} /></p>
             <h1 className="mt-3 max-w-[24ch] text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.04em]">
-              {skill.name}
+              <T pt={skill.name} en={SKILL_EN[skill.id]?.name ?? skill.name} />
             </h1>
-            <p className="mt-6 max-w-[62ch] text-[1.0625rem] text-muted">{skill.description}</p>
-            <p className="mt-4 max-w-[62ch] text-muted">{skill.outcome}</p>
+            <p className="mt-6 max-w-[62ch] text-[1.0625rem] text-muted"><T pt={skill.description} en={SKILL_EN[skill.id]?.description ?? skill.description} /></p>
+            <p className="mt-4 max-w-[62ch] text-muted"><T pt={skill.outcome} en={SKILL_EN[skill.id]?.outcome ?? skill.outcome} /></p>
 
             <section className="mt-12 max-w-[62ch]">
-              <h2 className="text-[1.375rem] font-bold tracking-[-0.03em]">Como a entrega vai funcionar</h2>
+              <h2 className="text-[1.375rem] font-bold tracking-[-0.03em]"><T pt="Como a entrega vai funcionar" en="How delivery will work" /></h2>
               <ol className="mt-5 flex list-decimal flex-col gap-3 pl-5 text-muted">
-                <li>O pagamento passa pela Hotmart ou pela Stripe.</li>
-                <li>O acesso é ligado ao e-mail informado na compra.</li>
-                <li>Você entra na conta com esse mesmo e-mail e baixa o pacote quando quiser.</li>
+                <li><T pt="O pagamento passa pela Hotmart ou pela Stripe." en="Payment goes through Hotmart or Stripe." /></li>
+                <li><T pt="O acesso é ligado ao e-mail informado na compra." en="Access is linked to the email provided at purchase." /></li>
+                <li><T pt="Você entra na conta com esse mesmo e-mail e baixa o pacote quando quiser." en="You sign in with that same email and download the package whenever you want." /></li>
               </ol>
               <p className="mt-5 text-sm text-muted">
-                Quando as vendas abrirem, o download será um pacote digital. O link assinado expira
-                em menos de um minuto e pode ser gerado de novo na área da conta.
+                <T
+                  pt="Quando as vendas abrirem, o download será um pacote digital. O link assinado expira em menos de um minuto e pode ser gerado de novo na área da conta."
+                  en="When sales open, the download will be a digital package. The signed download link expires in less than a minute and can be generated again in the account area."
+                />
               </p>
             </section>
           </div>
@@ -68,25 +72,31 @@ export default async function SkillDetailPage({
             {SKILLS_COMING_SOON ? (
               <>
                 <p className="mt-5 text-sm text-muted">
-                  As vendas ainda não abriram. A newsletter avisa quando o catálogo entrar no ar.
+                  <T
+                    pt="As vendas ainda não abriram. A newsletter avisa quando o catálogo entrar no ar."
+                    en="Sales have not opened yet. The newsletter will let you know when the catalog goes live."
+                  />
                 </p>
                 <Link
                   href="/newsletter"
                   className="mt-3 inline-flex min-h-11 items-center text-sm text-fg underline decoration-line underline-offset-4"
                 >
-                  Acompanhar a newsletter
+                  <T pt="Acompanhar a newsletter" en="Follow the newsletter" />
                 </Link>
               </>
             ) : (
               <>
                 <p className="mt-5 text-sm text-muted">
-                  Depois da compra, crie a conta com o mesmo e-mail do pagamento para acessar de novo.
+                  <T
+                    pt="Depois da compra, crie a conta com o mesmo e-mail do pagamento para acessar de novo."
+                    en="After purchase, create your account with the same email used for payment to access it again."
+                  />
                 </p>
                 <Link
                   href="/entrar"
                   className="mt-3 inline-flex min-h-11 items-center text-sm text-fg underline decoration-line underline-offset-4"
                 >
-                  Já tenho conta
+                  <T pt="Já tenho conta" en="I already have an account" />
                 </Link>
               </>
             )}
@@ -95,13 +105,13 @@ export default async function SkillDetailPage({
 
         {related.length > 0 ? (
           <section className="mt-16">
-            <h2 className="mb-6 text-[1.375rem] font-bold tracking-[-0.03em]">Na mesma categoria</h2>
+            <h2 className="mb-6 text-[1.375rem] font-bold tracking-[-0.03em]"><T pt="Na mesma categoria" en="In the same category" /></h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <li key={item.id}>
                   <Link href={"/skills/" + item.id} className="flex min-h-11 flex-col gap-1 rounded-card bg-surface p-5 hover:bg-surface-strong">
-                    <span className="font-bold">{item.name}</span>
-                    <span className="text-sm text-muted">{item.description}</span>
+                    <span className="font-bold"><T pt={item.name} en={SKILL_EN[item.id]?.name ?? item.name} /></span>
+                    <span className="text-sm text-muted"><T pt={item.description} en={SKILL_EN[item.id]?.description ?? item.description} /></span>
                   </Link>
                 </li>
               ))}

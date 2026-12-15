@@ -1,5 +1,3 @@
-import { FEATURED_SKILLS } from "./skills";
-
 export type RichSegment = string | { text: string; href: string };
 
 export type RichText = RichSegment[];
@@ -32,14 +30,6 @@ const link = (before: string, text: string, href: string, after = ""): RichText 
   { text, href },
   after,
 ];
-
-export const featuredSkills = FEATURED_SKILLS;
-
-export const homeSkillPanels: PanelItem[] = featuredSkills.map((skill) => ({
-  title: skill.name,
-  text: p(skill.description),
-  meta: skill.category,
-}));
 
 export const agentesMap: PanelItem[] = [
   { title: "Conceitos", href: "/agentes/conceitos", text: p("As peças que compõem um agente: loop de execução, ferramentas, memória, estado, planejamento, handoff, autonomia supervisionada, persistência e operação com mais de um agente."), meta: "Fundamento" },

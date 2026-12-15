@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { formatNewsDate, type NewsItem } from "@/lib/news";
+import type { Lang } from "@/lib/newsletter";
 
-export function NewsList({ items }: { items: readonly NewsItem[] }) {
+export function NewsList({ items, lang = "pt" }: { items: readonly NewsItem[]; lang?: Lang }) {
   if (items.length === 0) {
     return (
       <p className="max-w-[62ch] text-muted">
-        Nenhuma notícia coletada ainda. A primeira coleta diária aparece aqui assim que for publicada.
+        {lang === "pt"
+          ? "Nenhuma notícia coletada ainda. A primeira coleta diária aparece aqui assim que for publicada."
+          : "No news collected yet. The first daily collection appears here once it is published."}
       </p>
     );
   }
@@ -16,7 +19,7 @@ export function NewsList({ items }: { items: readonly NewsItem[] }) {
         <li key={item.id} className="py-6 first:pt-0 last:pb-0">
           <article>
             <p className="text-sm text-muted">
-              {formatNewsDate(item.date)} · {item.source}
+              {formatNewsDate(item.date, lang)} · {item.source}
             </p>
             <h3 className="mt-2 max-w-[62ch] text-[1.0625rem] font-bold leading-snug">
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-muted">
@@ -32,7 +35,7 @@ export function NewsList({ items }: { items: readonly NewsItem[] }) {
               rel="noopener noreferrer"
               className="mt-3 inline-flex min-h-11 items-center text-sm text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
             >
-              Abrir a fonte
+              {lang === "pt" ? "Abrir a fonte" : "Open the source"}
             </a>
           </article>
         </li>

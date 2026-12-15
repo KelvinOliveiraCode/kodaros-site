@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useLang } from "@/components/language";
 import { SKILL_PRICE, SKILLS_COMING_SOON, type Skill } from "@/lib/skills";
+import { SKILL_EN } from "@/lib/skills.en";
+import { apiMessage } from "@/lib/api-messages";
 
 const PENDING_SKILL_KEY = "kodaros:pendingSkillId";
 
@@ -19,6 +22,9 @@ export function SkillPurchase({
   skill: Skill;
   size?: "sm" | "default";
 }) {
+  const lang = useLang();
+  const isEn = lang === "en";
+  const localizedName = isEn ? (SKILL_EN[skill.id]?.name ?? skill.name) : skill.name;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -35,11 +41,11 @@ export function SkillPurchase({
 
       const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error(readField(data, "error") ?? "Não foi possível abrir o checkout. Tente novamente.");
+        throw new Error(apiMessage(readField(data, "error"), lang) ?? (isEn ? "Could not open checkout. Try again." : "Não foi possível abrir o checkout. Tente novamente."));
       }
 
       const url = readField(data, "url");
-      if (url === null) throw new Error("O checkout não devolveu um endereço válido.");
+      if (url === null) throw new Error(isEn ? "Checkout did not return a valid address." : "O checkout não devolveu um endereço válido.");
 
       try {
         window.sessionStorage.setItem(PENDING_SKILL_KEY, skill.id);
@@ -49,7 +55,7 @@ export function SkillPurchase({
 
       window.location.assign(url);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Não foi possível abrir o checkout.");
+      setError(cause instanceof Error ? cause.message : isEn ? "Could not open checkout." : "Não foi possível abrir o checkout.");
       setLoading(false);
     }
   }
@@ -57,8 +63,8 @@ export function SkillPurchase({
   if (SKILLS_COMING_SOON) {
     return (
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-bold text-fg">Em breve</p>
-        <p className="text-sm text-muted">As vendas das skills ainda não abriram.</p>
+        <p className="text-sm font-bold text-fg">{isEn ? "Coming soon" : "Em breve"}</p>
+        <p className="text-sm text-muted">{isEn ? "Skill sales have not opened yet." : "As vendas das skills ainda não abriram."}</p>
       </div>
     );
   }
@@ -72,9 +78,19 @@ export function SkillPurchase({
         onClick={handleCheckout}
         disabled={loading}
         aria-busy={loading}
-        aria-label={"Comprar " + skill.name + " por " + SKILL_PRICE}
+        aria-label={
+          isEn
+            ? "Buy " + localizedName + " for " + SKILL_PRICE
+            : "Comprar " + localizedName + " por " + SKILL_PRICE
+        }
       >
-        {loading ? "Abrindo checkout..." : "Comprar por " + SKILL_PRICE}
+        {loading
+          ? isEn
+            ? "Opening checkout..."
+            : "Abrindo checkout..."
+          : isEn
+            ? "Buy for " + SKILL_PRICE
+            : "Comprar por " + SKILL_PRICE}
       </Button>
       {error ? (
         <p role="alert" className="text-sm text-fg">

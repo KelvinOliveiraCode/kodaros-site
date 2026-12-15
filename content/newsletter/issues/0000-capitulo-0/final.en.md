@@ -1,0 +1,33 @@
+# The Weekly Signal chapter 0
+
+## What this publication is
+
+The Weekly Signal is a technical newsletter about artificial intelligence published by Kodaros. The audience is engineers, researchers and decision makers who follow the field and need to separate announcement from evidence. The problem the issue addresses is the excess of press releases, selective benchmarks and edited demonstrations that circulate during the week with no independent verification. The publication delivers a factual summary with checked sources, organized by topic, so that the reader can decide what deserves attention. The issue comes out once a week and includes only what passed the check.
+
+## How the issue is made
+
+Collection takes place every day of the week through agents and bots that monitor official manufacturer blogs, open source repositories, preprint servers such as arXiv, specialist technology press and announcement channels from companies such as Google, Anthropic, OpenAI, Microsoft, AWS, NVIDIA and others. Each candidate link is reopened during the Saturday consolidation in the America/Sao_Paulo time zone. Duplicate items across days and across aggregators are removed by subject. Links that return a paywall, a bot wall, a server error or a page with no identifiable authorship are discarded during the check. Statements by manufacturers and research groups appear attributed to whoever published them, with a link to the original announcement. Preprint results are presented as reported by the authors, with no independent reproduction. Human review validates the selection, the wording and the attribution before publication on the website on Saturdays. The selection criteria for each issue are published at the top of the final file, with the period covered, the number of initial candidates, items removed because of duplication and because of checking, and the total number of sources that remained.
+
+## What each issue contains
+
+Each issue follows the structure of the real weeks published in 2026. The fixed sections are: Agents and governance, Models and open weights, Security, Tools and engineering, Evaluation, Infrastructure and data, Research, Regulation, Open source, Products, Multimodal AI. Each section groups items from the period with the original source as a markdown link in the body text. At the end appears the Conclusions section, which brings together inferences based on the cited facts and not statements from the sources. The conclusions are explicitly labeled as inferences from the issue. The Sources by topic section lists all links organized by category for direct verification without having to go through the text. The criterion that distinguishes fact from inference is explicit: facts have an identifiable and verifiable publication within the issue window, with date, authorship and a link that opens; inferences appear only in the Conclusions section and are identified as such. Numbers attributed to manufacturers appear as statements by whoever published them. Data that depend on secondary aggregators are identified as secondary reporting. No inference is promoted to fact in the facts section.
+
+## A reading example
+
+The three items below are excerpts from issue 2026-W50, covering 7 to 13 December 2026, America/Sao_Paulo time zone. Each line refers to the original source published that week.
+
+- Google announced the global expansion of the Gemini agent for enterprises on 9 December, with cloud execution after the user closes the device, a governed catalog of reusable skills and integrations with Jira, Microsoft 365, Salesforce, ServiceNow and Slack through connectors and the MCP protocol. The company stated that almost 90% of the Fortune 100 use Gemini and more than 100 million seats have been sold, figures that are statements by the company itself ([Google, agent expansion](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)).
+- RSA published the 2027 RSA ID IQ report on 7 December with 2,551 leaders in technology, security, identity and compliance in nine countries. The report indicates that 78.6% of organizations take one hour or more to revoke access for a compromised agent, or cannot revoke it, the reported incident rate rises from 19% among those operating fewer than one hundred agents to 64% among those operating more than ten thousand, and 40.7% have already had an incident caused by an agent. The numbers are self-reported by the respondents and not a measurement of real incidents ([RSA, ID IQ report](https://www.rsa.com/news/press-releases/nearly-80-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent/)).
+- Thinking Machines Lab released on 11 December Inkling 2 Mini Base, a checkpoint from the initial training of the Inkling 2 Mini assistant, with open weights under the Apache 2.0 license. The model accepts text and images and produces text, with 26.4 billion total parameters, 5.4 billion active when repeated layers are counted and 3.4 billion active in a single pass. The model card warns against direct application as a production chat and states that there was no safety training after the initial training ([Thinking Machines, Inkling 2 Mini Base](https://thinkingmachines.ai/news/inkling-2-mini-base/)).
+
+## What is not included
+
+A statement with no verifiable source within the issue window. A manufacturer number with no attribution to the original announcement. A link that does not open during the Saturday check or that redirects to a page with no identifiable authorship. Marketing material, an edited demonstration with no public artifact, a benchmark with no replicable code or data. An announcement with prospective language and no measured result at a client on the publication date. A relevant item with no consultable primary publication, such as a campaign cited with no author page, disclosure of BYOK keys with no official announcement, or a model evaluation by an institute with no published report. These items stay out and are reexamined in the following consolidation if the source appears.
+
+## How to subscribe
+
+Subscription is free on the Kodaros website. Reading is free and open, with no paywall. Publication takes place on Saturdays when the check produces verifiable items. There is no promise of frequency beyond that day: if the check does not produce verifiable items in a given week, the issue does not come out. The file for each issue remains available on the Kodaros website for consultation and later verification.
+
+## Closing
+
+The Weekly Signal exists to save verification time. The issue delivers checked facts with the source alongside. The reader decides what to explore in depth.

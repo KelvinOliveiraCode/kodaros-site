@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentPageView } from "@/components/content-page";
+import { T } from "@/components/t";
 import { agentesPages } from "@/lib/content";
+import { agentesPagesEn } from "@/lib/content.en";
 
 const slugs = Object.keys(agentesPages);
 
@@ -25,11 +27,15 @@ export default async function AgentesSlugPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const page = agentesPages[slug];
+  const pt = agentesPages[slug];
 
-  if (!page) {
+  if (!pt) {
     notFound();
   }
 
-  return <ContentPageView data={page} />;
+  const en = agentesPagesEn[slug] ?? pt;
+
+  return (
+    <T block pt={<ContentPageView data={pt} />} en={<ContentPageView data={en} />} />
+  );
 }

@@ -58,7 +58,7 @@ O push dispara o deploy da Vercel. Se o push falhar, não force e reporte o moti
 ## Regras de escrita
 
 - Português do Brasil.
-- Sem travessão (— ou –), sem emoji, sem "não é apenas X, é Y".
+- Sem travessão ou meia-risca, sem emoji, sem "não é apenas X, é Y".
 - Cada afirmação factual tem fonte na própria frase ou logo depois.
 - O que não foi verificado não entra.
 - Título curto descreve o fato, não promete impacto.

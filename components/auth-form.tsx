@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLang } from "@/components/language";
+import { apiMessage } from "@/lib/api-messages";
 
 type Mode = "login" | "register";
 type State = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
@@ -13,6 +15,7 @@ function safeNext(value: string | null): string {
 
 export function AuthForm() {
   const router = useRouter();
+  const lang = useLang();
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,7 +25,11 @@ export function AuthForm() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (mode === "register" && password !== confirm) {
-      setState({ kind: "error", message: "As duas senhas não coincidem." });
+      setState({
+        kind: "error",
+        message:
+          lang === "pt" ? "As duas senhas não coincidem." : "The two passwords do not match.",
+      });
       return;
     }
 
@@ -36,7 +43,10 @@ export function AuthForm() {
       const data = (await response.json().catch(() => null)) as { message?: string } | null;
 
       if (!response.ok) {
-        throw new Error(data?.message ?? "Não foi possível concluir agora.");
+        throw new Error(
+          apiMessage(data?.message, lang) ??
+            (lang === "pt" ? "Não foi possível concluir agora." : "Could not complete this now."),
+        );
       }
 
       const next = new URLSearchParams(window.location.search).get("next");
@@ -45,7 +55,12 @@ export function AuthForm() {
     } catch (cause) {
       setState({
         kind: "error",
-        message: cause instanceof Error ? cause.message : "Não foi possível concluir agora.",
+        message:
+          cause instanceof Error
+            ? cause.message
+            : lang === "pt"
+              ? "Não foi possível concluir agora."
+              : "Could not complete this now.",
       });
     }
   }
@@ -57,14 +72,14 @@ export function AuthForm() {
 
   return (
     <div className="max-w-[520px]">
-      <div role="group" aria-label="Entrar ou criar conta" className="mb-8 flex gap-2">
+      <div role="group" aria-label={lang === "pt" ? "Entrar ou criar conta" : "Sign in or create account"} className="mb-8 flex gap-2">
         <button
           type="button"
           aria-pressed={mode === "login"}
           onClick={() => switchMode("login")}
           className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
         >
-          Entrar
+          {lang === "pt" ? "Entrar" : "Sign in"}
         </button>
         <button
           type="button"
@@ -72,14 +87,14 @@ export function AuthForm() {
           onClick={() => switchMode("register")}
           className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
         >
-          Criar conta
+          {lang === "pt" ? "Criar conta" : "Create account"}
         </button>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <label htmlFor="auth-email" className="text-sm font-bold">
-            E-mail
+            {lang === "pt" ? "E-mail" : "Email"}
           </label>
           <input
             id="auth-email"
@@ -94,7 +109,7 @@ export function AuthForm() {
 
         <div className="flex flex-col gap-2">
           <label htmlFor="auth-password" className="text-sm font-bold">
-            Senha
+            {lang === "pt" ? "Senha" : "Password"}
           </label>
           <input
             id="auth-password"
@@ -108,15 +123,19 @@ export function AuthForm() {
           />
           <p className="text-sm text-muted">
             {mode === "register"
-              ? "Mínimo de 10 caracteres."
-              : "Use a senha da conta que recebeu a compra."}
+              ? lang === "pt"
+                ? "Mínimo de 10 caracteres."
+                : "Minimum of 10 characters."
+              : lang === "pt"
+                ? "Use a senha da conta que recebeu a compra."
+                : "Use the password of the account that received the purchase."}
           </p>
         </div>
 
         {mode === "register" ? (
           <div className="flex flex-col gap-2">
             <label htmlFor="auth-confirm" className="text-sm font-bold">
-              Repita a senha
+              {lang === "pt" ? "Repita a senha" : "Repeat the password"}
             </label>
             <input
               id="auth-confirm"
@@ -137,10 +156,16 @@ export function AuthForm() {
           className="inline-flex min-h-[46px] items-center justify-center rounded-card border border-fg bg-fg px-5 py-3 text-sm font-bold text-ink disabled:opacity-50"
         >
           {state.kind === "loading"
-            ? "Enviando..."
+            ? lang === "pt"
+              ? "Enviando..."
+              : "Sending..."
             : mode === "login"
-              ? "Entrar na conta"
-              : "Criar conta"}
+              ? lang === "pt"
+                ? "Entrar na conta"
+                : "Sign in to account"
+              : lang === "pt"
+                ? "Criar conta"
+                : "Create account"}
         </button>
 
         {state.kind === "error" ? (
@@ -151,12 +176,25 @@ export function AuthForm() {
       </form>
 
       <p className="mt-8 max-w-[52ch] text-sm text-muted">
-        Esqueceu a senha? Não há recuperação automática enquanto o envio de e-mail não está no ar.
-        Escreva para{" "}
-        <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
-          kodaros01@gmail.com
-        </a>
-        .
+        {lang === "pt" ? (
+          <>
+            Esqueceu a senha? Não há recuperação automática enquanto o envio de e-mail não está no
+            ar. Escreva para{" "}
+            <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
+              kodaros01@gmail.com
+            </a>
+            .
+          </>
+        ) : (
+          <>
+            Forgot your password? There is no automatic recovery while email sending is not live.
+            Write to{" "}
+            <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
+              kodaros01@gmail.com
+            </a>
+            .
+          </>
+        )}
       </p>
     </div>
   );

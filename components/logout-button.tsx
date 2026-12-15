@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useLang } from "@/components/language";
 import { useState } from "react";
 
 export function LogoutButton() {
   const router = useRouter();
+  const lang = useLang();
   const [loading, setLoading] = useState(false);
 
   async function handleLogout() {
@@ -21,7 +23,7 @@ export function LogoutButton() {
       disabled={loading}
       className="inline-flex min-h-11 items-center rounded-card border border-line px-4 text-sm text-fg disabled:opacity-50"
     >
-      {loading ? "Saindo..." : "Sair da conta"}
+      {loading ? (lang === "pt" ? "Saindo..." : "Signing out...") : lang === "pt" ? "Sair da conta" : "Sign out"}
     </button>
   );
 }
