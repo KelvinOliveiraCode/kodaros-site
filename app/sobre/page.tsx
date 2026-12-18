@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { Wrap } from "@/components/wrap";
 import { Panel, PanelMeta, PanelText, PanelTitle } from "@/components/ui/panel";
-import { Callout, Eyebrow, Lead, SectionTitle } from "@/components/ui/typography";
+import { Callout, Lead, SectionTitle } from "@/components/ui/typography";
 import { T } from "@/components/t";
+import { VIBRANT_MASCOT_ACCENTS } from "@/lib/cats";
 
 export const metadata: Metadata = {
   title: "Sobre a kodaros",
@@ -53,9 +54,6 @@ export default function SobrePage() {
       <section className="pb-10 pt-10 text-center sm:pb-16 sm:pt-16">
         <Wrap>
           <Reveal>
-            <Eyebrow>
-              <T pt="Quem é a kodaros" en="About kodaros" />
-            </Eyebrow>
             <h1 className="mx-auto mb-6 font-mono text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
               <T pt="Engenharia antes de promessa" en="Engineering before promises" />
             </h1>
@@ -118,19 +116,27 @@ export default function SobrePage() {
               />
             </Lead>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {decisions.map((item) => (
-                <Panel key={item.title}>
-                  <PanelTitle>
-                    <T pt={item.title} en={item.titleEn} />
-                  </PanelTitle>
-                  <PanelText>
-                    <T pt={item.text} en={item.textEn} />
-                  </PanelText>
-                  <PanelMeta>
-                    <T pt={item.meta} en={item.metaEn} />
-                  </PanelMeta>
-                </Panel>
-              ))}
+              {decisions.map((item, index) => {
+                const accentHex = VIBRANT_MASCOT_ACCENTS[index % VIBRANT_MASCOT_ACCENTS.length];
+                return (
+                  <Reveal key={item.title} delay={index * 0.06} className="h-full">
+                    <Panel
+                      style={{ borderTopColor: accentHex, borderTopWidth: "2px" }}
+                      className="h-full border border-line hover:border-accent/70"
+                    >
+                      <PanelTitle>
+                        <T pt={item.title} en={item.titleEn} />
+                      </PanelTitle>
+                      <PanelText>
+                        <T pt={item.text} en={item.textEn} />
+                      </PanelText>
+                      <PanelMeta style={{ color: accentHex }} className="font-semibold">
+                        <T pt={item.meta} en={item.metaEn} />
+                      </PanelMeta>
+                    </Panel>
+                  </Reveal>
+                );
+              })}
             </div>
           </Reveal>
         </Wrap>
@@ -157,8 +163,8 @@ export default function SobrePage() {
               </p>
               <p>
                 <T
-                  pt="Esse mesmo raciocínio aparece na newsletter O Sinal Semanal. A coleta roda durante a semana com agentes e bots, cada link é aberto antes de entrar e a edição sai aos sábados. O Capítulo 0 descreve o formato e a regra editorial: fonte não confirmada não entra na edição."
-                  en="The same reasoning appears in the O Sinal Semanal newsletter. Collection runs throughout the week with agents and bots, every link is opened before it is included, and the edition comes out on Saturdays. Chapter 0 describes the format and the editorial rule: an unconfirmed source does not go into the edition."
+                  pt="Esse mesmo raciocínio aparece na Newsletter Semanal da Kodaros. A coleta roda durante a semana com agentes e bots, cada link é aberto antes de entrar e a edição sai aos sábados. O Capítulo 0 descreve o formato e a regra editorial: fonte não confirmada não entra na edição."
+                  en="The same reasoning appears in the Kodaros Weekly Newsletter. Collection runs throughout the week with agents and bots, every link is opened before it is included, and the edition comes out on Saturdays. Chapter 0 describes the format and the editorial rule: an unconfirmed source does not go into the edition."
                 />
               </p>
               <p>
@@ -169,27 +175,30 @@ export default function SobrePage() {
               </p>
             </div>
             <nav aria-label="Leituras relacionadas" className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/skills" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
+              <Link href="/skills" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] font-semibold text-[#C84B52] transition-opacity hover:opacity-80">
                 <T pt="Catálogo de skills" en="Skills catalog" />
               </Link>
-              <Link href="/agentes" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
+              <Link href="/agentes" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] font-semibold text-[#57AE87] transition-opacity hover:opacity-80">
                 <T pt="Área de agentes" en="Agents area" />
               </Link>
-              <Link href="/servicos" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
+              <Link href="/servicos" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] font-semibold text-[#D17042] transition-opacity hover:opacity-80">
                 <T pt="Serviços" en="Services" />
               </Link>
-              <Link href="/newsletter" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
-                <T pt="O Sinal Semanal" en="O Sinal Semanal" />
+              <Link href="/newsletter" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] font-semibold text-[#DEB04A] transition-opacity hover:opacity-80">
+                <T pt="Newsletter Semanal" en="Weekly Newsletter" />
               </Link>
             </nav>
-            <Callout className="mt-10 text-[0.9375rem]">
+            <Callout
+              style={{ borderTopColor: "#8D76BD", borderTopWidth: "2px" }}
+              className="mt-10 border border-line text-[0.9375rem]"
+            >
               <p>
                 <T
                   pt={
                     <>
                       Para ver o que foi publicado, comece pelo mostruário de modelos de site e pelas
                       ferramentas gratuitas. Para conversar sobre um projeto, use a{" "}
-                      <Link href="/contato" className="text-fg underline decoration-muted underline-offset-4">
+                      <Link href="/contato" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
                         página de contato
                       </Link>
                       .
@@ -199,7 +208,7 @@ export default function SobrePage() {
                     <>
                       To see what has been published, start with the website template showcase and the
                       free tools. To talk about a project, use the{" "}
-                      <Link href="/contato" className="text-fg underline decoration-muted underline-offset-4">
+                      <Link href="/contato" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
                         contact page
                       </Link>
                       .

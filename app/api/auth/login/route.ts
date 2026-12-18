@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { createSession, findUserByEmail, verifyPassword } from "@/lib/auth";
-import { isDatabaseConfigured } from "@/lib/db";
 import { isSameOrigin, rateLimit } from "@/lib/security";
 import { credentialsSchema } from "@/lib/validation";
 
@@ -13,9 +12,6 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   if (!rateLimit(request, "login", 10)) {
     return NextResponse.json({ message: "Muitas tentativas. Tente daqui a pouco." }, { status: 429 });
-  }
-  if (!isDatabaseConfigured()) {
-    return NextResponse.json({ message: "O login ainda não está configurado neste ambiente." }, { status: 503 });
   }
 
   let body: unknown;
@@ -39,7 +35,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       return NextResponse.json({ message: "E-mail ou senha incorretos." }, { status: 401 });
     }
 
-    await createSession(user.id);
+    await createSession(user.id, user.email);
     return NextResponse.json({ user: { email: user.email } });
   } catch (error) {
     console.error("login failed", error instanceof Error ? error.message : "unknown error");

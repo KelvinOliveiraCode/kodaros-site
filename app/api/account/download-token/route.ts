@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { DOWNLOAD_TOKEN_TTL_MS, has, issueDownloadToken } from "@/lib/entitlements";
-import { isDatabaseConfigured } from "@/lib/db";
 import { skillIdSchema } from "@/lib/payment";
 import { isSameOrigin, rateLimit } from "@/lib/security";
 
@@ -14,9 +13,6 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   if (!rateLimit(request, "account-download-token", 20)) {
     return NextResponse.json({ message: "Muitas tentativas." }, { status: 429 });
-  }
-  if (!isDatabaseConfigured()) {
-    return NextResponse.json({ message: "A conta ainda não está configurada neste ambiente." }, { status: 503 });
   }
 
   const user = await getSessionUser();

@@ -1,128 +1,219 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
+import { ScrollParallax } from "@/components/scroll-parallax";
 import { Wrap } from "@/components/wrap";
 import { Button } from "@/components/ui/button";
 import { Panel, PanelMeta, PanelText, PanelTitle } from "@/components/ui/panel";
-import { Callout, Eyebrow, Lead, SectionTitle } from "@/components/ui/typography";
+import { Callout, Lead, SectionTitle } from "@/components/ui/typography";
 import { T } from "@/components/t";
+
+import { VIBRANT_MASCOT_ACCENTS } from "@/lib/cats";
 
 export const metadata: Metadata = {
   title: "Serviços",
   description:
-    "Agentes sob medida, mentoria em agentes e aplicação de agentes em processos existentes. Escopo, entrada, saída e ponto de revisão definidos antes de começar.",
+    "Agentes sob medida, bots, sites e landing pages, softwares e sistemas, automações, mentoria e operação contínua pela Kodaros.",
 };
 
 const services = [
   {
+    id: "agentes",
+    cat: "/assets/img/cat-crimson.png",
+    accentHex: "#C84B52",
     title: "Agentes sob medida",
     titleEn: "Custom agents",
     price: "A partir de R$ 25.000",
     priceEn: "From R$ 25,000",
     paragraphs: [
-      "Escopo. Desenho, construção e entrega de um agente com documentação e critério de aceite.",
-      "Entrada. Processo atual, ferramentas em uso, permissões disponíveis e um exemplo concreto de tarefa a automatizar.",
-      "Saída. Agente funcionando, repositório, instruções de uso e registro das decisões tomadas durante o desenho.",
-      "Revisão. Uma checagem com você antes da entrada em operação e outra depois do primeiro ciclo real de uso.",
+      "Escopo: desenho, construção e entrega de um agente com documentação e critério de aceite.",
+      "Entrada: processo atual, ferramentas em uso, permissões disponíveis e exemplo concreto de tarefa.",
+      "Saída: agente funcionando, repositório no seu nome, instruções de uso e registro de decisões.",
+      "Revisão: checagem antes da entrada em operação e após o primeiro ciclo real de uso.",
     ],
     paragraphsEn: [
-      "Scope. Design, build and delivery of an agent with documentation and acceptance criteria.",
-      "Input. Current process, tools in use, available permissions and a concrete example of a task to automate.",
-      "Output. A working agent, the repository, usage instructions and a record of the decisions made during the design.",
-      "Review. A check-in with you before it goes live and another after the first real cycle of use.",
+      "Scope: design, build, and delivery of an agent with documentation and acceptance criteria.",
+      "Input: current process, tools in use, available permissions, and concrete task examples.",
+      "Output: working agent, repository in your name, usage guide, and recorded decisions.",
+      "Review: check-in before launch and after the first real cycle of use.",
     ],
   },
   {
-    title: "Mentoria em agentes",
-    titleEn: "Agent mentoring",
+    id: "bots",
+    cat: "/assets/img/cat-green.png",
+    accentHex: "#57AE87",
+    title: "Bots e canais de atendimento",
+    titleEn: "Support and channel bots",
     price: "A partir de R$ 8.000",
     priceEn: "From R$ 8,000",
     paragraphs: [
-      "Escopo. Trabalho guiado com seu time para tirar uma ideia do desenho à operação, com decisões registradas ao longo do caminho.",
-      "Entrada. Um caso de uso, as pessoas envolvidas e o problema que o agente precisa resolver.",
-      "Saída. Desenho do agente, critérios de avaliação, pontos de revisão e um plano que seu time possa executar depois.",
-      "Revisão. Cada etapa é revisada com o time antes da seguinte, para que o desenho não avance sem consenso.",
+      "Escopo: bots para WhatsApp, Slack ou atendimento web integrados ao catálogo e agenda da empresa.",
+      "Entrada: perguntas frequentes, regras de encaminhamento humano e canais ativos.",
+      "Saída: bot em operação, histórico de conversas, limites de resposta e handoff para equipe.",
+      "Revisão: validação dos fluxos de atendimento antes da publicação e ajuste fino na primeira semana.",
     ],
     paragraphsEn: [
-      "Scope. Guided work with your team to take an idea from design to operation, with decisions recorded along the way.",
-      "Input. A use case, the people involved and the problem the agent needs to solve.",
-      "Output. The agent design, evaluation criteria, review points and a plan your team can run afterwards.",
-      "Review. Each stage is reviewed with the team before the next, so the design does not move ahead without agreement.",
+      "Scope: bots for WhatsApp, Slack, or web chat integrated with company catalogs and scheduling.",
+      "Input: frequent questions, human escalation rules, and active channels.",
+      "Output: live bot, conversation logs, response guardrails, and team handoff.",
+      "Review: workflow check before launch and tuning during the first week.",
     ],
   },
   {
-    title: "Aplicação de agentes em processos existentes",
-    titleEn: "Applying agents to existing processes",
+    id: "sites",
+    cat: "/assets/img/cat-purple.png",
+    accentHex: "#8D76BD",
+    title: "Sites e landing pages",
+    titleEn: "Websites and landing pages",
+    price: "A partir de R$ 4.500",
+    priceEn: "From R$ 4,500",
+    paragraphs: [
+      "Escopo: páginas institucionais e landing pages com design, copy objetiva, SEO técnico e formulários.",
+      "Entrada: oferta da empresa, público alvo, identidade visual e canais de conversão.",
+      "Saída: site publicado com alta performance, código fonte aberto para sua equipe e metas configuradas.",
+      "Revisão: aprovação de estrutura e texto antes da publicação final.",
+    ],
+    paragraphsEn: [
+      "Scope: company websites and landing pages with design, clear copy, technical SEO, and lead capture.",
+      "Input: company offer, target audience, visual identity, and conversion channels.",
+      "Output: live high-performance site, full source code in your name, and configured analytics.",
+      "Review: layout and copy approval before going live.",
+    ],
+  },
+  {
+    id: "sistemas",
+    cat: "/assets/img/cat-orange.png",
+    accentHex: "#D17042",
+    title: "Softwares e sistemas sob medida",
+    titleEn: "Custom software and systems",
+    price: "A partir de R$ 18.000",
+    priceEn: "From R$ 18,000",
+    paragraphs: [
+      "Escopo: portais de cliente, painéis internos, áreas logadas, checkout próprio e APIs completas.",
+      "Entrada: regras de negócio, perfis de acesso e fluxos que hoje dependem de planilhas ou processos soltos.",
+      "Saída: aplicação web e banco de dados em produção, testes e guia operacional.",
+      "Revisão: entregas incrementais validadas com quem opera o sistema no dia a dia.",
+    ],
+    paragraphsEn: [
+      "Scope: client portals, internal dashboards, member areas, custom checkouts, and complete APIs.",
+      "Input: business rules, access roles, and workflows currently stuck in spreadsheets or manual steps.",
+      "Output: production web application and database, tests, and operations guide.",
+      "Review: incremental milestones validated with the people running the operation daily.",
+    ],
+  },
+  {
+    id: "automacoes",
+    cat: "/assets/img/cat-yellow.png",
+    accentHex: "#DEB04A",
+    title: "Automações e integrações",
+    titleEn: "Automations and integrations",
+    price: "A partir de R$ 6.000",
+    priceEn: "From R$ 6,000",
+    paragraphs: [
+      "Escopo: conexão entre CRM, faturamento, planilhas, webhooks, envio de avisos e coleta de dados.",
+      "Entrada: sistemas envolvidos, eventos disparadores e formatos esperados de entrada e saída.",
+      "Saída: rotina automatizada com tratamento de erro, reenvio seguro e alertas de falha.",
+      "Revisão: testes com dados reais em ambiente controlado antes de ativar em produção.",
+    ],
+    paragraphsEn: [
+      "Scope: bridges between CRM, billing, spreadsheets, webhooks, alerts, and data pipelines.",
+      "Input: connected systems, trigger events, and expected input/output formats.",
+      "Output: automated routine with error handling, safe retries, and failure notifications.",
+      "Review: testing against real payloads in staging before production cutover.",
+    ],
+  },
+  {
+    id: "mentoria",
+    cat: "/assets/img/cat-teal.png",
+    accentHex: "#38A3B8",
+    title: "Mentoria e operação contínua",
+    titleEn: "Mentoring and ongoing operations",
     price: "A partir de R$ 8.000 por mês",
     priceEn: "From R$ 8,000 per month",
     paragraphs: [
-      "Escopo. Inserção do agente em um fluxo que já roda, com operação gerenciada, monitoramento e melhoria contínua.",
-      "Entrada. Fluxo atual, pontos de falha conhecidos, sistemas conectados e definição do que o agente pode ou não fazer.",
-      "Saída. Agente integrado ao processo, acompanhamento do funcionamento e ajustes registrados a cada ciclo.",
-      "Revisão. O ponto de revisão fica no limite de permissão do agente, antes de qualquer ação que mude dados ou acione outro sistema.",
+      "Escopo: acompanhamento técnico do seu time ou operação gerenciada de agentes, bots e sistemas em produção.",
+      "Entrada: fluxo atual, gargalos conhecidos e metas mensais de confiabilidade.",
+      "Saída: critérios de avaliação, monitoramento ativo, ajustes contínuos e transferência de conhecimento.",
+      "Revisão: acompanhamento periódico das métricas reais e dos limites de permissão.",
     ],
     paragraphsEn: [
-      "Scope. Placing the agent in a workflow that already runs, with managed operation, monitoring and continuous improvement.",
-      "Input. The current flow, known failure points, connected systems and a definition of what the agent may and may not do.",
-      "Output. The agent integrated into the process, follow-up on how it runs and adjustments recorded each cycle.",
-      "Review. The review point sits at the agent's permission limit, before any action that changes data or triggers another system.",
+      "Scope: technical guidance for your team or managed operation of live agents, bots, and systems.",
+      "Input: active workflow, known bottlenecks, and monthly reliability goals.",
+      "Output: evaluation criteria, active monitoring, continuous tuning, and team enablement.",
+      "Review: scheduled check-ins on real operational metrics and permission boundaries.",
     ],
   },
 ];
 
 const decisions = [
   {
-    title: "Quando comprar um agente",
-    titleEn: "When to buy an agent",
-    text: "O processo já está descrito, a tarefa é repetitiva e existe uma pessoa capaz de revisar o resultado. Nesse caso, a entrega sob medida costuma ser o caminho mais direto.",
+    title: "Quando contratar um sistema ou site",
+    titleEn: "When to build a system or website",
+    text: "Quando a operação depende de planilhas frágeis, atendimento manual ou uma vitrine que não explica o que sua empresa realmente entrega.",
     textEn:
-      "The process is already described, the task is repetitive and there is someone able to review the result. In that case, a custom delivery is usually the most direct route.",
+      "When operations rely on fragile spreadsheets, manual support, or a site that does not explain what your company actually delivers.",
   },
   {
-    title: "Quando escolher mentoria",
-    titleEn: "When to choose mentoring",
-    text: "Seu time quer construir e operar o agente, mas ainda não definiu critérios de avaliação nem limites de permissão. O trabalho guiado resolve essa parte antes da implementação.",
+    title: "Quando usar bots e automações",
+    titleEn: "When to use bots and automations",
+    text: "Quando as regras são claras e o volume repetitivo consome horas da equipe entre canais de conversa, cadastros e relatórios.",
     textEn:
-      "Your team wants to build and operate the agent, but has not yet defined evaluation criteria or permission limits. Guided work covers that ground before implementation.",
+      "When rules are clear and repetitive volume consumes team hours across chat channels, records, and reports.",
   },
   {
-    title: "Quando aplicar em um fluxo existente",
-    titleEn: "When to apply it to an existing workflow",
-    text: "Já há um agente ou um fluxo rodando, e o problema está na integração, no monitoramento ou na melhoria contínua. Aí o serviço é acompanhar a operação.",
+    title: "Quando escolher um agente sob medida",
+    titleEn: "When to choose a custom agent",
+    text: "Quando a tarefa exige interpretar contexto variado, acionar ferramentas com permissão limitada e passar por revisão humana antes da entrega.",
     textEn:
-      "There is already an agent or a workflow running, and the problem sits in integration, monitoring or continuous improvement. Then the service is to follow the operation.",
+      "When the task requires interpreting varied context, calling permission-scoped tools, and passing human review before delivery.",
   },
   {
-    title: "Quando esperar",
-    titleEn: "When to wait",
-    text: "Se a regra de negócio ainda muda toda semana ou não há ninguém para revisar as saídas, o agente tende a gerar retrabalho. Vale resolver isso antes de contratar.",
+    title: "Quando começar por skills ou mentoria",
+    titleEn: "When to start with skills or mentoring",
+    text: "Quando o time quer autonomia rápida usando pacotes prontos do catálogo ou estruturar critérios internos antes de desenvolver.",
     textEn:
-      "If the business rule still changes every week or there is no one to review the outputs, the agent tends to create rework. It is worth sorting that out before hiring anyone.",
+      "When your team wants immediate leverage from catalog packages or needs clear internal criteria before building.",
   },
 ];
 
 export default function ServicosPage() {
   return (
     <>
-      <section className="pb-10 pt-10 text-center sm:pb-16 sm:pt-16">
+      <section className="pb-10 pt-10 sm:pb-16 sm:pt-16">
         <Wrap>
-          <Reveal>
-            <Eyebrow>
-              <T pt="Três formas de trabalhar" en="Three ways to work" />
-            </Eyebrow>
-            <h1 className="mx-auto mb-6 max-w-[24ch] font-mono text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] wrap-anywhere">
-              <T
-                pt="Serviços com escopo fechado antes de começar"
-                en="Services with scope defined before work begins"
-              />
-            </h1>
-            <Lead className="mx-auto text-[clamp(1rem,0.95rem+0.3vw,1.1875rem)]">
-              <T
-                pt="Venda de agentes, mentoria sobre agentes e aplicação de agentes em processos existentes. Cada linha abaixo diz o que entra, o que é preciso fornecer, o que será entregue e onde fica o ponto de revisão."
-                en="Sale of custom agents, agent mentoring, and applying agents to existing processes. Each line below states what is included, what you need to provide, what will be delivered, and where the review point sits."
-              />
-            </Lead>
-          </Reveal>
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+            <Reveal className="flex flex-col justify-center">
+              <h1 className="mb-6 max-w-[20ch] font-mono text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-balance">
+                <T
+                  pt="Serviços com escopo fechado antes de começar"
+                  en="Services with scope defined before work begins"
+                />
+              </h1>
+              <Lead className="text-[clamp(1rem,0.95rem+0.3vw,1.1875rem)]">
+                <T
+                  pt="Construímos agentes, bots, sites, softwares sob medida e automações, além de mentoria e operação contínua. Cada bloco abaixo detalha escopo, entrada, saída e ponto de revisão."
+                  en="We build custom agents, bots, websites, tailored software, and automations, alongside mentoring and managed operations. Each line below details scope, input, output, and review points."
+                />
+              </Lead>
+            </Reveal>
+
+            <Reveal direction="scale" delay={0.08} className="h-full">
+              <ScrollParallax
+                speed={28}
+                className="h-full min-h-[240px] rounded-card border border-line bg-surface"
+              >
+                <Image
+                  src="/assets/img/mascot-automation-relay.jpg"
+                  alt="Mascotes Kodaros ao lado de blocos arquiteturais de software e automação"
+                  width={1280}
+                  height={720}
+                  className="h-full w-full object-cover"
+                  priority
+                />
+              </ScrollParallax>
+            </Reveal>
+          </div>
         </Wrap>
       </section>
 
@@ -130,32 +221,63 @@ export default function ServicosPage() {
         <Wrap>
           <Reveal>
             <SectionTitle>
-              <T pt="O que oferecemos" en="What we offer" />
+              <T pt="O que entregamos" en="What we deliver" />
             </SectionTitle>
             <Lead className="mb-8">
               <T
-                pt="Os valores são ponto de partida. O orçamento final depende do processo real, das integrações necessárias e das permissões disponíveis no seu ambiente."
-                en="Prices are a starting point. The final quote depends on the actual process, the integrations required and the permissions available in your environment."
+                pt="Os valores servem como ponto de partida. O orçamento final considera integrações, volume e permissões do seu ambiente."
+                en="Prices serve as a starting point. Final quotes depend on integrations, volume, and environment permissions."
               />
             </Lead>
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-              {services.map((service) => (
-                <Panel key={service.title}>
-                  <PanelTitle>
-                    <T pt={service.title} en={service.titleEn} />
-                  </PanelTitle>
-                  {service.paragraphs.map((paragraph, index) => (
-                    <PanelText key={index}>
-                      <T pt={paragraph} en={service.paragraphsEn[index]} />
+          </Reveal>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => (
+              <Reveal key={service.id} delay={index * 0.05} className="h-full">
+                <Panel
+                  style={{ borderTopColor: service.accentHex, borderTopWidth: "2px" }}
+                  className="h-full border border-line hover:border-accent/70"
+                >
+                  <div id={service.id} className="mb-4 flex items-center justify-between gap-3 scroll-mt-24">
+                    <PanelTitle className="mb-0">
+                      <T pt={service.title} en={service.titleEn} />
+                    </PanelTitle>
+                    <div
+                      style={{
+                        backgroundColor: `${service.accentHex}18`,
+                        borderColor: `${service.accentHex}45`,
+                      }}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card border p-1 transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3"
+                    >
+                      <Image
+                        src={service.cat}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="h-full w-full rounded-card object-contain"
+                      />
+                    </div>
+                  </div>
+                  {service.paragraphs.map((paragraph, pIndex) => (
+                    <PanelText key={pIndex}>
+                      <T pt={paragraph} en={service.paragraphsEn[pIndex]} />
                     </PanelText>
                   ))}
-                  <PanelMeta className="mt-6">
-                    <T pt={service.price} en={service.priceEn} />
-                  </PanelMeta>
+                  <div className="mt-auto flex flex-col gap-3 pt-4">
+                    <PanelMeta style={{ color: service.accentHex }} className="mt-0 font-semibold tabular-nums">
+                      <T pt={service.price} en={service.priceEn} />
+                    </PanelMeta>
+                    <Link
+                      href={`/contato?assunto=${service.id}`}
+                      style={{ color: service.accentHex }}
+                      className="inline-flex min-h-10 items-center text-sm font-bold transition-opacity hover:opacity-80"
+                    >
+                      <T pt="Solicitar diagnóstico" en="Request diagnosis" />
+                    </Link>
+                  </div>
                 </Panel>
-              ))}
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </Wrap>
       </section>
 
@@ -163,40 +285,29 @@ export default function ServicosPage() {
         <Wrap>
           <Reveal>
             <SectionTitle>
-              <T pt="Como o trabalho começa" en="How the work begins" />
+              <T pt="Como escolher a frente certa" en="How to choose the right track" />
             </SectionTitle>
-            <Lead className="mb-8">
-              <T
-                pt="Antes de qualquer implementação, o escopo é escrito. O que não entra também fica dito, para evitar expectativa que não cabe no projeto."
-                en="Before any implementation, the scope is written down. What is out of scope is also stated, to avoid expectations that do not fit the project."
-              />
-            </Lead>
-            <div className="prose-copy max-w-[72ch] text-[0.9375rem] text-muted">
-              <p>
-                <T
-                  pt="A primeira conversa serve para descrever o processo como ele funciona hoje, não como gostaríamos que funcionasse. A partir daí, definimos a tarefa do agente, as ferramentas que ele pode chamar e o ponto em que uma pessoa reassume. Essas três decisões costumam determinar mais do resultado do que a escolha de modelo ou de framework."
-                  en="The first conversation is about describing the process as it works today, not as we would like it to work. From there, we define the agent's task, the tools it can call, and the point at which a person takes back over. Those three decisions usually shape the result more than the choice of model or framework."
-                />
-              </p>
-              <p>
-                <T
-                  pt="Depois vêm a entrada e a saída esperadas. Entrada é o material que você fornece: documentos, regras, exemplos e acessos. Saída é o que fica com você no fim: repositório, arquivos, credenciais no seu nome e instruções para operar. O projeto não depende de uma única pessoa para continuar."
-                  en="Next come the expected input and output. Input is the material you provide: documents, rules, examples and access. Output is what stays with you at the end: the repository, files, credentials in your name and instructions to operate it. The project does not depend on a single person to continue."
-                />
-              </p>
-              <p>
-                <T
-                  pt="A avaliação acompanha o trabalho desde o início. Em vez de perguntar se o agente parece inteligente, observamos critérios concretos: ele segue as regras dadas, chama as ferramentas permitidas, sinaliza quando não sabe e deixa registro do que fez. Quando um critério falha, ele vira ajuste ou fica de fora do escopo."
-                  en="Evaluation follows the work from the start. Instead of asking whether the agent looks smart, we watch concrete criteria: does it follow the given rules, call only the permitted tools, flag when it does not know, and leave a record of what it did. When a criterion fails, it becomes an adjustment or stays out of scope."
-                />
-              </p>
-            </div>
-            <Button asChild variant="secondary" className="mt-8">
-              <Link href="/agentes">
-                <T pt="Entender agentes por dentro" en="Understand how agents work" />
-              </Link>
-            </Button>
           </Reveal>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {decisions.map((item, index) => {
+              const accentHex = VIBRANT_MASCOT_ACCENTS[index % VIBRANT_MASCOT_ACCENTS.length];
+              return (
+                <Reveal key={item.title} delay={index * 0.05} className="h-full">
+                  <Panel
+                    style={{ borderTopColor: accentHex, borderTopWidth: "2px" }}
+                    className="h-full border border-line hover:border-accent/70"
+                  >
+                    <PanelTitle>
+                      <T pt={item.title} en={item.titleEn} />
+                    </PanelTitle>
+                    <PanelText>
+                      <T pt={item.text} en={item.textEn} />
+                    </PanelText>
+                  </Panel>
+                </Reveal>
+              );
+            })}
+          </div>
         </Wrap>
       </section>
 
@@ -204,45 +315,30 @@ export default function ServicosPage() {
         <Wrap>
           <Reveal>
             <SectionTitle>
-              <T pt="O que ajuda a decidir" en="What helps you decide" />
+              <T pt="Patrocínio e mídia na newsletter" en="Newsletter sponsorship" />
             </SectionTitle>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {decisions.map((item) => (
-                <Panel key={item.title}>
-                  <PanelTitle>
-                    <T pt={item.title} en={item.titleEn} />
-                  </PanelTitle>
-                  <PanelText>
-                    <T pt={item.text} en={item.textEn} />
-                  </PanelText>
-                </Panel>
-              ))}
-            </div>
-            <nav aria-label="Leituras relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/skills" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
-                <T pt="Ver as skills operacionais" en="See the operational skills" />
-              </Link>
-              <Link href="/agentes" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
-                <T pt="Entrar na área de agentes" en="Go to the agents section" />
-              </Link>
-              <Link href="/newsletter" className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-muted hover:text-fg">
-                <T pt="Ler O Sinal Semanal" en="Read O Sinal Semanal" />
-              </Link>
-            </nav>
-            <Callout className="mt-10 text-[0.9375rem]">
+            <Callout
+              style={{ borderTopColor: "#D17042", borderTopWidth: "2px" }}
+              className="border border-line text-[0.9375rem]"
+            >
               <p>
                 <T
-                  pt="Para discutir escopo, valor e o ponto de revisão do seu caso, use a"
-                  en="To discuss scope, value and the review point for your case, use the"
-                />{" "}
-                <Link href="/contato" className="text-fg underline decoration-muted underline-offset-4">
-                  <T pt="página de contato" en="contact page" />
-                </Link>
-                <T
-                  pt=". A conversa começa pelo processo atual, não por uma lista de recursos."
-                  en=". The conversation starts with the current process, not with a feature list."
+                  pt="Além dos serviços de engenharia, empresas de tecnologia podem patrocinar edições da Newsletter Semanal com presença editorial na capa, no corpo da edição e na coluna lateral."
+                  en="Alongside engineering services, tech companies can sponsor issues of our Weekly Newsletter with editorial placements on the cover, inline reading view, and sidebar."
                 />
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href="/contato?assunto=patrocinio">
+                    <T pt="Reservar espaço editorial" en="Reserve editorial slot" />
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link href="/newsletter">
+                    <T pt="Ver a revista" en="View the magazine" />
+                  </Link>
+                </Button>
+              </div>
             </Callout>
           </Reveal>
         </Wrap>

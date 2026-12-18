@@ -1,6 +1,6 @@
-# Kodaros Next
+# Kodaros
 
-Site da Kodaros em Next.js 16 (App Router): catálogo de skills, checkout pela Stripe, área da conta, newsletter e notícias.
+Site da Kodaros em Next.js 16 (App Router), em português com versão em inglês: catálogo de skills, checkout pela Stripe ou Hotmart, área da conta, newsletter e notícias.
 
 ## Rodar localmente
 
@@ -14,15 +14,13 @@ Abre em http://localhost:3000. Sem as variáveis configuradas, as páginas de le
 
 ## Variáveis de ambiente
 
-| Variável | Uso |
-| --- | --- |
-| `STRIPE_SECRET_KEY` | Checkout, verificação de sessão paga e webhook |
-| `STRIPE_WEBHOOK_SECRET` | Assinatura do webhook da Stripe |
-| `HOTMART_HOTTOK` | Validação do postback da Hotmart |
-| `PAYMENT_PROVIDER` | Opcional: `stripe` ou `hotmart` para forçar o provedor |
-| `BLOB_READ_WRITE_TOKEN` | Leitura dos pacotes privados de skills no Vercel Blob |
-| `DATABASE_URL` | Postgres de contas, compras, tokens de download e assinantes |
-| `NEXT_PUBLIC_SITE_URL` | Origem usada no retorno do checkout e na checagem de origem |
+`STRIPE_SECRET_KEY`: checkout, verificação de sessão paga e webhook da Stripe.
+`STRIPE_WEBHOOK_SECRET`: assinatura do webhook da Stripe.
+`HOTMART_HOTTOK`: validação do postback da Hotmart.
+`PAYMENT_PROVIDER`: opcional, `stripe` ou `hotmart`, para forçar o provedor.
+`BLOB_READ_WRITE_TOKEN`: upload dos pacotes de skills para o Vercel Blob.
+`DATABASE_URL`: Postgres de contas, compras, tokens de download e assinantes.
+`NEXT_PUBLIC_SITE_URL`: origem usada no retorno do checkout e na checagem de origem.
 
 ## Banco de dados
 
@@ -51,7 +49,7 @@ Cada arquivo deve se chamar `<id>.zip` com o id presente no catálogo.
 3. Copie o segredo do endpoint para `STRIPE_WEBHOOK_SECRET`.
 4. Em desenvolvimento: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
 
-O checkout usa `price_data` inline, então não é preciso criar produto no painel da Stripe. A conta é ligada à compra pelo e-mail do pagamento.
+O checkout usa `price_data` inline, então não é preciso criar produto no painel da Stripe. A conta é ligada à compra pelo email do pagamento.
 
 ## Hotmart
 
@@ -65,10 +63,11 @@ O script mostra quantas skills já estão mapeadas e gera o CSV do catálogo.
 
 ## Newsletter e notícias
 
-- Edições: `content/newsletter/issues/<pasta>/final.md` e `meta.json`.
-- O índice e a leitura ficam em `/newsletter` e `/newsletter/[slug]`.
-- A área de notícias em `/noticias` deriva os recortes das edições publicadas.
-- A coleta diária e a edição de sábado estão descritas em `docs/newsletter-automation.md`.
+As edições ficam em `content/newsletter/issues/<pasta>/final.md` e `meta.json`. O índice e a leitura estão em `/newsletter` e `/newsletter/[slug]`, e a área de notícias em `/noticias` deriva os recortes das edições publicadas. A coleta diária e a edição de sábado estão descritas em `docs/newsletter-automation.md`.
+
+## Idiomas
+
+O site é português por padrão, com botão EN no cabeçalho. A escolha fica salva no navegador e `?lang=en` abre direto em inglês. As convenções para escrever texto bilíngue estão em `docs/i18n.md`.
 
 ## Verificação
 
@@ -79,4 +78,4 @@ npm run build
 
 ## Deploy
 
-O projeto roda na Vercel. Antes do deploy, configure as cinco variáveis acima no ambiente de produção e rode a migração no banco.
+O projeto roda na Vercel. Antes do deploy, configure as variáveis acima no ambiente de produção e rode a migração no banco.

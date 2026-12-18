@@ -3,7 +3,7 @@
 // O nome exibido é direto, sem prefixo de marca.
 
 export const SKILL_PRICE = "R$ 9,99";
-export const SKILLS_COMING_SOON = true;
+export const SKILLS_COMING_SOON = false;
 export const SKILL_PRICE_CENTS = 999;
 export const SKILL_CURRENCY = "brl";
 

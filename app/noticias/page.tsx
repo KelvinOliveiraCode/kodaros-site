@@ -19,9 +19,6 @@ export default function NoticiasPage() {
     <>
       <section className="pb-10 pt-10 sm:pb-16 sm:pt-16">
         <Wrap>
-          <p className="mb-4 text-sm text-muted">
-            <T pt="Coleta diária" en="Daily collection" />
-          </p>
           <h1 className="mb-6 max-w-[18ch] text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.045em]">
             <T pt="Notícias com fonte aberta" en="News with an open source" />
           </h1>
@@ -31,8 +28,8 @@ export default function NoticiasPage() {
                 <>
                   Cada item abaixo foi aberto e resumido durante a coleta da semana. A edição revisada,
                   com contexto e critério de seleção, sai no sábado em{" "}
-                  <Link href="/newsletter" className="text-fg underline decoration-line underline-offset-4">
-                    O Sinal Semanal
+                  <Link href="/newsletter" className="font-semibold text-[#DEB04A] transition-opacity hover:opacity-80">
+                    Newsletter Semanal
                   </Link>
                   .
                 </>
@@ -41,8 +38,8 @@ export default function NoticiasPage() {
                 <>
                   Every item below was opened and summarized during the week's collection. The reviewed
                   edition, with context and selection criteria, comes out on Saturday in{" "}
-                  <Link href="/newsletter" className="text-fg underline decoration-line underline-offset-4">
-                    The Weekly Signal
+                  <Link href="/newsletter" className="font-semibold text-[#DEB04A] transition-opacity hover:opacity-80">
+                    Weekly Newsletter
                   </Link>
                   .
                 </>

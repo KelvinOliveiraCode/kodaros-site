@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Reveal } from "@/components/reveal";
 import { SkillCard } from "@/components/skill-card";
 import { useLang } from "@/components/language";
+import { accentForCategory } from "@/lib/cats";
 import { SKILL_CATEGORIES, type Skill, type SkillCategory } from "@/lib/skills";
 import { CATEGORY_EN, SKILL_EN } from "@/lib/skills.en";
 
@@ -44,6 +46,7 @@ export function SkillCatalog({ skills }: { skills: readonly Skill[] }) {
     return SKILL_CATEGORIES.map((category) => ({
       category,
       label: categoryLabel(category),
+      accentHex: accentForCategory(category),
       items: matches.filter((skill) => skill.category === category),
     })).filter((group) => group.items.length > 0);
   }, [skills, query, filter, isEn]);
@@ -72,21 +75,30 @@ export function SkillCatalog({ skills }: { skills: readonly Skill[] }) {
             type="button"
             aria-pressed={filter === "todas"}
             onClick={() => setFilter("todas")}
-            className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
+            className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted transition-colors aria-pressed:border-fg aria-pressed:bg-surface aria-pressed:text-fg"
           >
             {isEn ? "All" : "Todas"}
           </button>
-          {SKILL_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
-              className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
-            >
-              {isEn ? (CATEGORY_EN[category] ?? category) : category}
-            </button>
-          ))}
+          {SKILL_CATEGORIES.map((category) => {
+            const accentHex = accentForCategory(category);
+            const active = filter === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(category)}
+                style={{
+                  borderColor: active ? accentHex : `${accentHex}45`,
+                  backgroundColor: active ? `${accentHex}1A` : undefined,
+                  color: active ? "#F2F2F0" : undefined,
+                }}
+                className="min-h-11 rounded-card border px-4 text-sm text-muted transition-colors hover:text-fg"
+              >
+                {isEn ? (CATEGORY_EN[category] ?? category) : category}
+              </button>
+            );
+          })}
         </div>
 
         <p aria-live="polite" className="text-sm text-muted">
@@ -124,15 +136,26 @@ export function SkillCatalog({ skills }: { skills: readonly Skill[] }) {
       ) : (
         groups.map((group) => (
           <section key={group.category} aria-labelledby={"grupo-" + group.category} className="mt-12">
-            <h2
-              id={"grupo-" + group.category}
-              className="mb-5 text-[1.375rem] font-bold tracking-[-0.03em]"
-            >
-              {group.label}
-            </h2>
+            <Reveal>
+              <div className="mb-5 flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: group.accentHex }}
+                  className="h-3 w-3 shrink-0 rounded-[2px]"
+                />
+                <h2
+                  id={"grupo-" + group.category}
+                  className="text-[1.375rem] font-bold tracking-[-0.03em]"
+                >
+                  {group.label}
+                </h2>
+              </div>
+            </Reveal>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((skill) => (
-                <SkillCard key={skill.id} skill={skill} />
+              {group.items.map((skill, index) => (
+                <Reveal key={skill.id} delay={(index % 3) * 0.06} className="h-full">
+                  <SkillCard skill={skill} />
+                </Reveal>
               ))}
             </div>
           </section>

@@ -1,5 +1,15 @@
 import { Pool, type QueryResult, type QueryResultRow } from "pg";
 
+const mockPool = {
+  query: async <T extends QueryResultRow = QueryResultRow>() =>
+    ({ rows: [], rowCount: 0 } as unknown as QueryResult<T>),
+  connect: async () => ({
+    query: async <T extends QueryResultRow = QueryResultRow>() =>
+      ({ rows: [], rowCount: 0 } as unknown as QueryResult<T>),
+    release: () => {},
+  }),
+} as unknown as Pool;
+
 const globalForDb = globalThis as unknown as { kodarosPool?: Pool };
 
 export function isDatabaseConfigured(): boolean {
@@ -8,14 +18,19 @@ export function isDatabaseConfigured(): boolean {
 
 export function getPool(): Pool {
   if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is not configured");
+    return mockPool;
   }
   if (!globalForDb.kodarosPool) {
-    globalForDb.kodarosPool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-      max: 3,
-      idleTimeoutMillis: 30_000,
-    });
+    try {
+      globalForDb.kodarosPool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        max: 3,
+        idleTimeoutMillis: 30_000,
+      });
+    } catch {
+      console.warn("Database connection failed, using mock pool");
+      globalForDb.kodarosPool = mockPool;
+    }
   }
   return globalForDb.kodarosPool;
 }

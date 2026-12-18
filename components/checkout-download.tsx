@@ -179,7 +179,7 @@ export function CheckoutDownload() {
                       ? "Para baixar de novo depois, crie uma conta com"
                       : "To download again later, create an account with"}{" "}
                     <strong className="text-fg">{state.email}</strong>.{" "}
-                    <Link href="/entrar" className="text-fg underline decoration-line underline-offset-4">
+                    <Link href="/entrar" className="font-semibold text-[#38A3B8] transition-opacity hover:opacity-80">
                       {lang === "pt" ? "Criar conta ou entrar" : "Create an account or sign in"}
                     </Link>
                     .

@@ -77,7 +77,8 @@ export function AuthForm() {
           type="button"
           aria-pressed={mode === "login"}
           onClick={() => switchMode("login")}
-          className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
+          style={mode === "login" ? { borderColor: "#38A3B8", backgroundColor: "#38A3B81A", color: "#38A3B8" } : undefined}
+          className="min-h-11 rounded-card border border-line bg-surface px-4 text-sm font-semibold text-muted transition-colors hover:text-fg"
         >
           {lang === "pt" ? "Entrar" : "Sign in"}
         </button>
@@ -85,7 +86,8 @@ export function AuthForm() {
           type="button"
           aria-pressed={mode === "register"}
           onClick={() => switchMode("register")}
-          className="min-h-11 rounded-card border border-muted px-4 text-sm text-muted aria-pressed:border-fg aria-pressed:text-fg"
+          style={mode === "register" ? { borderColor: "#57AE87", backgroundColor: "#57AE871A", color: "#57AE87" } : undefined}
+          className="min-h-11 rounded-card border border-line bg-surface px-4 text-sm font-semibold text-muted transition-colors hover:text-fg"
         >
           {lang === "pt" ? "Criar conta" : "Create account"}
         </button>
@@ -180,7 +182,7 @@ export function AuthForm() {
           <>
             Esqueceu a senha? Não há recuperação automática enquanto o envio de e-mail não está no
             ar. Escreva para{" "}
-            <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
+            <a href="mailto:kodaros01@gmail.com" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
               kodaros01@gmail.com
             </a>
             .
@@ -189,7 +191,7 @@ export function AuthForm() {
           <>
             Forgot your password? There is no automatic recovery while email sending is not live.
             Write to{" "}
-            <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
+            <a href="mailto:kodaros01@gmail.com" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
               kodaros01@gmail.com
             </a>
             .

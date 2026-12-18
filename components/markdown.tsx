@@ -20,9 +20,15 @@ export function headingId(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function Markdown({ source }: { source: string }) {
+export function Markdown({
+  source,
+  leadDropCap = false,
+}: {
+  source: string;
+  leadDropCap?: boolean;
+}) {
   return (
-    <div className="prose-newsletter">
+    <div className={leadDropCap ? "prose-newsletter prose-newsletter-lead" : "prose-newsletter"}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

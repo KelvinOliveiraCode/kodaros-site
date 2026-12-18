@@ -1,8 +1,8 @@
-# O Sinal Semanal capítulo 0
+# Newsletter Semanal capítulo 0
 
 ## O que é esta publicação
 
-O Sinal Semanal é uma newsletter técnica sobre inteligência artificial publicada pela Kodaros. O público são engenheiros, pesquisadores e tomadores de decisão que acompanham o campo e precisam separar anúncio de evidência. O problema que a edição resolve é o excesso de comunicados, benchmarks seletivos e demonstrações editadas que circulam durante a semana sem verificação independente. A publicação entrega um resumo factual com fontes conferidas, organizado por tema, para que o leitor decida o que merece atenção. A edição sai uma vez por semana e traz apenas o que passou na checagem.
+A Newsletter Semanal é uma publicação técnica sobre inteligência artificial feita pela Kodaros. O público são engenheiros, pesquisadores e tomadores de decisão que acompanham o campo e precisam separar anúncio de evidência. O problema que a edição resolve é o excesso de comunicados, benchmarks seletivos e demonstrações editadas que circulam durante a semana sem verificação independente. A publicação entrega um resumo factual com fontes conferidas, organizado por tema, para que o leitor decida o que merece atenção. A edição sai uma vez por semana e traz apenas o que passou na checagem.
 
 ## Como a edição é feita
 
@@ -30,4 +30,4 @@ O cadastro é gratuito no site da Kodaros. A leitura é gratuita e aberta, sem p
 
 ## Fecho
 
-O Sinal Semanal existe para poupar tempo de verificação. A edição entrega fatos conferidos com fonte ao lado. O leitor decide o que aprofundar.
+A Newsletter Semanal existe para poupar tempo de verificação. A edição entrega fatos conferidos com fonte ao lado. O leitor decide o que aprofundar.

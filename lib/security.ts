@@ -42,8 +42,22 @@ export function rateLimit(request: Request, key: string, limit: number): boolean
 export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true;
+
+  let originUrl: URL;
+  try {
+    originUrl = new URL(origin);
+  } catch {
+    return false;
+  }
+
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = forwardedHost || request.headers.get("host");
+  if (host && originUrl.host === host) {
+    return true;
+  }
+
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!configured) return true;
+  if (!configured) return false;
   try {
     return new URL(configured).origin === origin;
   } catch {

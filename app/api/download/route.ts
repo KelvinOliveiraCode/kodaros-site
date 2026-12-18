@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { consumeDownloadToken } from "@/lib/entitlements";
+import { buildSkillPackageMarkdown } from "@/lib/local-store";
 import { skillIdSchema } from "@/lib/payment";
 import { rateLimit } from "@/lib/security";
-import { createSignedDownloadUrl } from "@/lib/storage";
+import { createSignedDownloadUrl, verifySignedFileToken } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,9 +15,34 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   const url = new URL(request.url);
   const skillId = skillIdSchema.safeParse(url.searchParams.get("skillId"));
-  const token = request.headers.get("x-download-token");
+  const fileToken = url.searchParams.get("fileToken");
+  const langParam = url.searchParams.get("lang") === "en" ? "en" : "pt";
 
-  if (!skillId.success || token === null || token === "") {
+  if (!skillId.success) {
+    return NextResponse.json({ error: "Invalid download request" }, { status: 400 });
+  }
+
+  // Step 2: Direct file download using the short-lived signed fileToken
+  if (fileToken !== null && fileToken !== "") {
+    if (!verifySignedFileToken(fileToken, skillId.data)) {
+      return NextResponse.json({ error: "Invalid or expired download link" }, { status: 401 });
+    }
+    const markdown = buildSkillPackageMarkdown(skillId.data, langParam);
+    const filename = `${skillId.data}-kodaros-skill.md`;
+    return new NextResponse(markdown, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Disposition": `attachment; filename="${filename}"`,
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    });
+  }
+
+  // Step 1: Exchange x-download-token for a short-lived signed download URL
+  const token = request.headers.get("x-download-token");
+  if (token === null || token === "") {
     return NextResponse.json({ error: "Invalid download request" }, { status: 400 });
   }
 

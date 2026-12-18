@@ -2,12 +2,9 @@ node_modules
 .next
 out
 *.tsbuildinfo
-.env
-.env.local
-.vercel
-
-.vercel
 .env*
+!.env.example
+.vercel
 skills-src/
 skills-dist/
 start.log

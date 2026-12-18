@@ -1,4 +1,4 @@
-# The Weekly Signal 2026-W50
+# Weekly Newsletter 2026-W50
 
 Period: December 7 to 13, 2026, America/Sao_Paulo time zone. ISO week 2026-W50.
 

@@ -1,8 +1,8 @@
-# The Weekly Signal chapter 0
+# Weekly Newsletter chapter 0
 
 ## What this publication is
 
-The Weekly Signal is a technical newsletter about artificial intelligence published by Kodaros. The audience is engineers, researchers and decision makers who follow the field and need to separate announcement from evidence. The problem the issue addresses is the excess of press releases, selective benchmarks and edited demonstrations that circulate during the week with no independent verification. The publication delivers a factual summary with checked sources, organized by topic, so that the reader can decide what deserves attention. The issue comes out once a week and includes only what passed the check.
+The Weekly Newsletter is a technical publication about artificial intelligence published by Kodaros. The audience is engineers, researchers and decision makers who follow the field and need to separate announcement from evidence. The problem the issue addresses is the excess of press releases, selective benchmarks and edited demonstrations that circulate during the week with no independent verification. The publication delivers a factual summary with checked sources, organized by topic, so that the reader can decide what deserves attention. The issue comes out once a week and includes only what passed the check.
 
 ## How the issue is made
 
@@ -30,4 +30,4 @@ Subscription is free on the Kodaros website. Reading is free and open, with no p
 
 ## Closing
 
-The Weekly Signal exists to save verification time. The issue delivers checked facts with the source alongside. The reader decides what to explore in depth.
+The Weekly Newsletter exists to save verification time. The issue delivers checked facts with the source alongside. The reader decides what to explore in depth.

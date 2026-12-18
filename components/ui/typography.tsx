@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/components/cn";
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
@@ -26,9 +26,18 @@ export function Lead({ children, className }: { children: ReactNode; className?:
   return <p className={cn("max-w-[62ch] text-muted", className)}>{children}</p>;
 }
 
-export function Callout({ children, className }: { children: ReactNode; className?: string }) {
+export function Callout({
+  children,
+  className,
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
     <aside
+      style={style}
       className={cn(
         "max-w-[72ch] rounded-card bg-surface p-5 text-muted sm:p-7",
         className,

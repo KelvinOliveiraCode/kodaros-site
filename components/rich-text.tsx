@@ -14,7 +14,7 @@ export function Rich({ value, className }: { value: RichText; className?: string
             <a
               key={index}
               href={segment.href}
-              className="text-fg underline decoration-muted underline-offset-4 hover:decoration-fg"
+              className="font-semibold text-[#38A3B8] transition-colors hover:text-fg"
             >
               {segment.text}
             </a>
@@ -25,7 +25,7 @@ export function Rich({ value, className }: { value: RichText; className?: string
           <Link
             key={index}
             href={segment.href}
-            className="text-fg underline decoration-muted underline-offset-4 hover:decoration-fg"
+            className="font-semibold text-[#38A3B8] transition-colors hover:text-fg"
           >
             {segment.text}
           </Link>

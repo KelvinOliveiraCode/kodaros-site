@@ -6,7 +6,6 @@ import { LogoutButton } from "@/components/logout-button";
 import { T } from "@/components/t";
 import { Wrap } from "@/components/wrap";
 import { getSessionUser } from "@/lib/auth";
-import { isDatabaseConfigured } from "@/lib/db";
 import { listPurchases } from "@/lib/entitlements";
 import { SKILL_BY_ID } from "@/lib/skills";
 import { SKILL_EN } from "@/lib/skills.en";
@@ -15,42 +14,6 @@ export const metadata: Metadata = { title: "Minha conta" };
 export const dynamic = "force-dynamic";
 
 export default async function ContaPage() {
-  if (!isDatabaseConfigured()) {
-    return (
-      <section className="pb-16 pt-10 sm:pt-16">
-        <Wrap>
-          <h1 className="mb-6 text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.04em]">
-            <T pt="Minha conta" en="My account" />
-          </h1>
-          <p className="max-w-[58ch] text-muted">
-            <T
-              pt={
-                <>
-                  A área da conta ainda não está configurada neste ambiente. Falta a variável
-                  DATABASE_URL. Se você precisa do arquivo que comprou, escreva para{" "}
-                  <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
-                    kodaros01@gmail.com
-                  </a>
-                  .
-                </>
-              }
-              en={
-                <>
-                  The account area is not configured in this environment yet. The DATABASE_URL
-                  variable is missing. If you need the file you purchased, write to{" "}
-                  <a href="mailto:kodaros01@gmail.com" className="text-fg underline decoration-line underline-offset-4">
-                    kodaros01@gmail.com
-                  </a>
-                  .
-                </>
-              }
-            />
-          </p>
-        </Wrap>
-      </section>
-    );
-  }
-
   const user = await getSessionUser();
   if (!user) redirect("/entrar?next=/conta");
 
@@ -74,15 +37,12 @@ export default async function ContaPage() {
   return (
     <section className="pb-16 pt-10 sm:pt-16">
       <Wrap>
-        <p className="mb-4 text-sm text-muted">
-          <T pt="Área da conta" en="Account area" />
-        </p>
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 pb-2">
           <div>
             <h1 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.04em]">
               <T pt="Minha conta" en="My account" />
             </h1>
-            <p className="mt-3 text-muted">{user.email}</p>
+            <p className="mt-3 font-mono text-sm text-muted">{user.email}</p>
           </div>
           <LogoutButton />
         </div>
@@ -97,7 +57,7 @@ export default async function ContaPage() {
             pt={
               <>
                 Precisa de outra skill?{" "}
-                <Link href="/skills" className="text-fg underline decoration-line underline-offset-4">
+                <Link href="/skills" className="font-semibold text-[#C84B52] transition-opacity hover:opacity-80">
                   Ver o catálogo completo
                 </Link>
                 .
@@ -106,7 +66,7 @@ export default async function ContaPage() {
             en={
               <>
                 Need another skill?{" "}
-                <Link href="/skills" className="text-fg underline decoration-line underline-offset-4">
+                <Link href="/skills" className="font-semibold text-[#C84B52] transition-opacity hover:opacity-80">
                   See the full catalog
                 </Link>
                 .

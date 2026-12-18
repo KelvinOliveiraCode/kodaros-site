@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <section className="pb-24 pt-16 sm:pt-24">
       <Wrap>
-        <p className="mb-4 text-sm text-muted">404</p>
         <h1 className="mb-6 max-w-[18ch] text-[clamp(2rem,4.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.04em]">
           <T pt="Esta página não existe" en="This page does not exist" />
         </h1>

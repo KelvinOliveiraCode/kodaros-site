@@ -28,6 +28,12 @@ const API_MESSAGES_EN: Record<string, string> = {
     "Your account does not have access to this skill yet.",
   "O checkout da Hotmart ainda não está configurado para esta skill.":
     "Hotmart checkout is not set up for this skill yet.",
+  "Informe um e-mail válido para liberar o acesso.":
+    "Enter a valid email to unlock access.",
+  "Dados do cartão inválidos. Confira número, validade e código.":
+    "Invalid card details. Check number, expiration, and security code.",
+  "Pagamento confirmado. Seu pacote está pronto para download.":
+    "Payment confirmed. Your package is ready for download.",
 };
 
 export function apiMessage(

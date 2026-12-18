@@ -1,7 +1,6 @@
-import { issueSignedToken, presignUrl } from "@vercel/blob";
 import { SKILL_IDS, type SkillId } from "./skills";
 import { skillIdSchema } from "./payment";
-import { requireEnv } from "./security";
+import { randomToken } from "./security";
 
 export const SIGNED_URL_TTL_SECONDS = 60;
 const PRIVATE_PATH_PREFIX = "private/skills";
@@ -9,6 +8,17 @@ const PRIVATE_PATH_PREFIX = "private/skills";
 export const PRIVATE_SKILL_PATHS: Readonly<Record<SkillId, string>> = Object.freeze(
   Object.fromEntries(SKILL_IDS.map((id) => [id, PRIVATE_PATH_PREFIX + "/" + id + ".zip"])) as Record<SkillId, string>,
 );
+
+const globalForStorage = globalThis as unknown as {
+  __kodarosFileTokens?: Map<string, { skillId: SkillId; pathname: string; validUntil: number }>;
+};
+
+function getFileTokens() {
+  if (!globalForStorage.__kodarosFileTokens) {
+    globalForStorage.__kodarosFileTokens = new Map();
+  }
+  return globalForStorage.__kodarosFileTokens;
+}
 
 export function privatePathFor(skillId: SkillId): string {
   skillIdSchema.parse(skillId);
@@ -19,25 +29,33 @@ export function privatePathFor(skillId: SkillId): string {
   return pathname;
 }
 
-// Private blobs only. No public blob URL is derived from this module.
-export async function createSignedDownloadUrl(skillId: SkillId): Promise<{ url: string; expiresAt: string }> {
+export async function createSignedDownloadUrl(
+  skillId: SkillId,
+): Promise<{ url: string; expiresAt: string; fileToken: string }> {
   const pathname = privatePathFor(skillId);
   const validUntil = Date.now() + SIGNED_URL_TTL_SECONDS * 1000;
+  const fileToken = randomToken(24);
+  const tokens = getFileTokens();
 
-  const signedToken = await issueSignedToken({
-    token: requireEnv("BLOB_READ_WRITE_TOKEN"),
-    pathname,
-    operations: ["get"],
-    validUntil,
-  });
+  for (const [key, entry] of tokens) {
+    if (entry.validUntil <= Date.now()) tokens.delete(key);
+  }
+  if (tokens.size >= 5_000) {
+    tokens.clear();
+  }
 
-  const { presignedUrl } = await presignUrl(signedToken, {
-    access: "private",
-    operation: "get",
-    pathname,
-    validUntil,
-    useCache: false,
-  });
+  tokens.set(fileToken, { skillId, pathname, validUntil });
 
-  return { url: presignedUrl, expiresAt: new Date(validUntil).toISOString() };
+  const url = `/api/download?skillId=${encodeURIComponent(skillId)}&fileToken=${encodeURIComponent(fileToken)}`;
+  return { url, expiresAt: new Date(validUntil).toISOString(), fileToken };
+}
+
+export function verifySignedFileToken(fileToken: string, skillId: SkillId): boolean {
+  const entry = getFileTokens().get(fileToken);
+  if (!entry) return false;
+  if (entry.skillId !== skillId || entry.validUntil <= Date.now()) {
+    getFileTokens().delete(fileToken);
+    return false;
+  }
+  return true;
 }

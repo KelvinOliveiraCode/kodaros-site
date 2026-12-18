@@ -1,4 +1,4 @@
-# The Weekly Signal 2026-W49
+# Weekly Newsletter 2026-W49
 
 Period: 2026-12-02 to 2026-12-06, America/Sao_Paulo time zone. ISO week 2026-W49.
 
