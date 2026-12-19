@@ -196,8 +196,11 @@ export default function SobrePage() {
                 <T
                   pt={
                     <>
-                      Para ver o que foi publicado, comece pelo mostruário de modelos de site e pelas
-                      ferramentas gratuitas. Para conversar sobre um projeto, use a{" "}
+                      Para ver o que foi publicado, comece pelo{" "}
+                      <a href="https://kodarosmostruario.vercel.app" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
+                        mostruário de modelos de site
+                      </a>{" "}
+                      e pelas ferramentas gratuitas. Para conversar sobre um projeto, use a{" "}
                       <Link href="/contato" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
                         página de contato
                       </Link>
@@ -206,8 +209,11 @@ export default function SobrePage() {
                   }
                   en={
                     <>
-                      To see what has been published, start with the website template showcase and the
-                      free tools. To talk about a project, use the{" "}
+                      To see what has been published, start with the{" "}
+                      <a href="https://kodarosmostruario.vercel.app" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
+                        website template showcase
+                      </a>{" "}
+                      and the free tools. To talk about a project, use the{" "}
                       <Link href="/contato" className="font-semibold text-[#D17042] transition-opacity hover:opacity-80">
                         contact page
                       </Link>

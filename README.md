@@ -65,6 +65,10 @@ O script mostra quantas skills já estão mapeadas e gera o CSV do catálogo.
 
 As edições ficam em `content/newsletter/issues/<pasta>/final.md` e `meta.json`. O índice e a leitura estão em `/newsletter` e `/newsletter/[slug]`, e a área de notícias em `/noticias` deriva os recortes das edições publicadas. A coleta diária e a edição de sábado estão descritas em `docs/newsletter-automation.md`.
 
+## Mostruário
+
+O mostruário de modelos de site fica em https://kodarosmostruario.vercel.app e o código em https://github.com/KelvinOliveiraCode/kodaros-mostruario.
+
 ## Idiomas
 
 O site é português por padrão, com botão EN no cabeçalho. A escolha fica salva no navegador e `?lang=en` abre direto em inglês. As convenções para escrever texto bilíngue estão em `docs/i18n.md`.

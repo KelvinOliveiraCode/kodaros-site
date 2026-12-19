@@ -47,6 +47,7 @@ const columns = [
       { href: "/skills", pt: "Catálogo de skills", en: "Skills catalog" },
       { href: "/noticias", pt: "Notícias", en: "News" },
       { href: "/newsletter", pt: "Newsletter Semanal", en: "Weekly Newsletter" },
+      { href: "https://kodarosmostruario.vercel.app", pt: "Mostruário de sites", en: "Website showcase" },
     ],
   },
 ];
